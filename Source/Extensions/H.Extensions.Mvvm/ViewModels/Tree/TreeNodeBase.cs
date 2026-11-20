@@ -8,6 +8,20 @@
 
 namespace H.Extensions.Mvvm.ViewModels.Tree;
 
+public interface IMenuItemData : ITreeNode
+{
+    ICommand Command { get; set; }
+}
+
+public class MenuItemData<T> : TreeNodeBase<T>, IMenuItemData
+{
+    public MenuItemData(T t) : base(t)
+    {
+    }
+
+    public ICommand Command { get; set; }
+}
+
 public partial class TreeNodeBase<T> : SelectBindable<T>, ITreeNode, ISearchable
 {
     public TreeNodeBase(T t) : base(t)

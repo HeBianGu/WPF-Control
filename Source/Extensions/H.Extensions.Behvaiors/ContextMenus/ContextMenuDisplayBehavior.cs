@@ -7,8 +7,7 @@
 // Licensed under the MIT License (the "License")
 
 namespace H.Extensions.Behvaiors.ContextMenus;
-
-public class ContextMenuDisplayBehavior : Behavior<FrameworkElement>
+    public class ContextMenuDisplayBehavior : Behavior<FrameworkElement>
 {
 
     protected override void OnAttached()
