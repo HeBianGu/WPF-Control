@@ -8,32 +8,8 @@
 
 namespace H.Extensions.Behvaiors.ContextMenus;
 
-[Obsolete("改用var localtion = cm.TranslatePoint(new Point(), diagram);计算相对位置")]
-public class ContextMenuLocationBehavior : Behavior<FrameworkElement>
+public class ContextMenuOpeningEventArgsBehavior : Behavior<FrameworkElement>
 {
-
-    public static Point GetLocation(DependencyObject obj)
-    {
-        return (Point)obj.GetValue(LocationProperty);
-    }
-
-    public static void SetLocation(DependencyObject obj, Point value)
-    {
-        obj.SetValue(LocationProperty, value);
-    }
-
-    public static readonly DependencyProperty LocationProperty =
-        DependencyProperty.RegisterAttached("Location", typeof(Point), typeof(ContextMenuLocationBehavior), new PropertyMetadata(default(Point), OnLocationChanged));
-
-    static public void OnLocationChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        DependencyObject control = d as DependencyObject;
-
-        Point n = (Point)e.NewValue;
-
-        Point o = (Point)e.OldValue;
-    }
-
     protected override void OnAttached()
     {
         base.OnAttached();
@@ -47,8 +23,32 @@ public class ContextMenuLocationBehavior : Behavior<FrameworkElement>
 
     }
 
+
+    public static ContextMenuEventArgs GetContextMenuEventArgs(DependencyObject obj)
+    {
+        return (ContextMenuEventArgs)obj.GetValue(ContextMenuEventArgsProperty);
+    }
+
+    public static void SetContextMenuEventArgs(DependencyObject obj, ContextMenuEventArgs value)
+    {
+        obj.SetValue(ContextMenuEventArgsProperty, value);
+    }
+
+    public static readonly DependencyProperty ContextMenuEventArgsProperty =
+        DependencyProperty.RegisterAttached("ContextMenuEventArgs", typeof(ContextMenuEventArgs), typeof(ContextMenuOpeningEventArgsBehavior), new PropertyMetadata(default(ContextMenuEventArgs), OnContextMenuEventArgsChanged));
+
+    static public void OnContextMenuEventArgsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        DependencyObject control = d as DependencyObject;
+
+        ContextMenuEventArgs n = (ContextMenuEventArgs)e.NewValue;
+
+        ContextMenuEventArgs o = (ContextMenuEventArgs)e.OldValue;
+    }
+
+
     private void AssociatedObject_ContextMenuOpening(object sender, ContextMenuEventArgs e)
     {
-        ContextMenuLocationBehavior.SetLocation(this.AssociatedObject.ContextMenu, new Point(e.CursorLeft, e.CursorTop));
+        ContextMenuOpeningEventArgsBehavior.SetContextMenuEventArgs(this.AssociatedObject.ContextMenu, e);
     }
 }
