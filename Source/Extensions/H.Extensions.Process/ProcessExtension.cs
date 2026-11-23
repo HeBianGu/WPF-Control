@@ -6,10 +6,13 @@
 // bilibili: https://space.bilibili.com/370266611 
 // Licensed under the MIT License (the "License")
 
+using H.Iocable;
 using System.Diagnostics;
+using System.IO;
 
 namespace H.Extensions.Process
 {
+
     public static class ProcessExtension
     {
 
@@ -74,6 +77,17 @@ namespace H.Extensions.Process
                 titleLog?.Invoke("进程运行异常" + ex.Message);
                 return false;
             }
+        }
+
+        public static void StartProcessSelectFile(this string file)
+        {
+            if (string.IsNullOrEmpty(file) || !File.Exists(file))
+                return;
+            string args = string.Format("/e, /select, \"{0}\"", file);
+            ProcessStartInfo info = new ProcessStartInfo();
+            info.FileName = "explorer.exe";
+            info.Arguments = args;
+            System.Diagnostics.Process.Start(info);
         }
     }
 }

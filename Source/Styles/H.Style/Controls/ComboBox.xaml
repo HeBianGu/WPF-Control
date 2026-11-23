@@ -180,7 +180,7 @@
                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
 
                 <TextBlock x:Name="t_message"
-                           HorizontalAlignment="Center"
+                           HorizontalAlignment="Left"
                            VerticalAlignment="Center"
                            Opacity="0.5"
                            Text="{Binding RelativeSource={RelativeSource AncestorType=ComboBox}, Path=(Cattach.Watermark)}"
@@ -189,7 +189,7 @@
         </Border>
         <ControlTemplate.Triggers>
             <DataTrigger Binding="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=Items.Count}"
-                         Value="{x:Null}">
+                         Value="0">
                 <Setter TargetName="t_message" Property="Visibility" Value="Visible" />
             </DataTrigger>
             <!--<Trigger Property="HasItems" Value="false">
