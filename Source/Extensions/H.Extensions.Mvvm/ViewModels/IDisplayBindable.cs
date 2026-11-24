@@ -8,7 +8,13 @@
 
 namespace H.Extensions.Mvvm.ViewModels;
 
-public interface IDisplayBindable : IIconable, INameable, IOrderable, IGroupable, IDable, IDescriptionable, IDefaultable
+public interface IDisplayBindable : IIconable, INameable, IOrderable, IGroupable, IDable, IDescriptionable, IDefaultable, IGeometryIconable
 {
     string ShortName { get; set; }
+}
+
+
+public interface IGeometryIconable
+{
+    string GeometryIcon { get; set; }
 }

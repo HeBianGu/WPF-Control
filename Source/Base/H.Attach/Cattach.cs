@@ -212,6 +212,30 @@ public static partial class Cattach
     public static readonly DependencyProperty PathProperty =
         DependencyProperty.RegisterAttached("Path", typeof(Geometry), typeof(Cattach), new FrameworkPropertyMetadata(default(Geometry)));
 
+
+    public static Thickness GetThickness(DependencyObject obj)
+    {
+        return (Thickness)obj.GetValue(ThicknessProperty);
+    }
+
+    public static void SetThickness(DependencyObject obj, Thickness value)
+    {
+        obj.SetValue(ThicknessProperty, value);
+    }
+
+    /// <summary> 应用窗体关闭和显示 </summary>
+    public static readonly DependencyProperty ThicknessProperty =
+        DependencyProperty.RegisterAttached("Thickness", typeof(Thickness), typeof(Cattach), new PropertyMetadata(new Thickness(1), OnThicknessChanged));
+
+    static public void OnThicknessChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        DependencyObject control = d as DependencyObject;
+
+        Thickness n = (Thickness)e.NewValue;
+
+        Thickness o = (Thickness)e.OldValue;
+    }
+
 }
 
 public static partial class Cattach

@@ -6,9 +6,6 @@
 // bilibili: https://space.bilibili.com/370266611 
 // Licensed under the MIT License (the "License")
 
-
-using System.Windows.Controls;
-
 namespace H.Styles.Controls;
 
 public class LineGrid : Grid

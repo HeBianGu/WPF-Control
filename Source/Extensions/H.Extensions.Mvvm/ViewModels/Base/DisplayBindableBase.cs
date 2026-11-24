@@ -39,6 +39,8 @@ public abstract class DisplayBindableBase : CommandsBindableBase, IDable, IDispl
         this.ID = id?.ID ?? Guid.NewGuid().ToString();
         IconAttribute icon = type.GetCustomAttribute<IconAttribute>(true);
         this.Icon = icon?.Icon;
+        GeometryIconAttribute geometryIcon = type.GetCustomAttribute<GeometryIconAttribute>(true);
+        this.GeometryIcon = geometryIcon?.GeometryIcon;
         LoadDefault();
     }
 
@@ -82,21 +84,13 @@ public abstract class DisplayBindableBase : CommandsBindableBase, IDable, IDispl
         }
     }
 
-    private string _icon;
-    /// <summary>
-    /// 获取或设置对象的图标。
-    /// </summary>
     [Browsable(false)]
-    [Display(Name = "图标", GroupName = "常用")]
-    public virtual string Icon
-    {
-        get { return _icon; }
-        set
-        {
-            _icon = value;
-            RaisePropertyChanged();
-        }
-    }
+    [JsonIgnore]
+    public virtual string Icon { get; set; }
+
+    [JsonIgnore]
+    [Browsable(false)]
+    public virtual string GeometryIcon { get; set; }
 
     private string _shortName;
 

@@ -7,9 +7,6 @@
 // Licensed under the MIT License (the "License")
 
 global using H.Styles.Controls;
-global using System.Collections.Generic;
-global using System.Linq;
-global using System.Threading.Tasks;
 global using System.Windows.Controls;
 global using System.Windows.Controls.Primitives;
 global using System.Windows.Input;
