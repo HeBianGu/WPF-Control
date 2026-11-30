@@ -89,7 +89,12 @@ public class InputExpressionKey : BindableBase, IInputExpressionKey
     }
 }
 
-public class CollectionInputExpressionKey : InputExpressionKey, IInputExpressionKey
+public interface ICollectionInputExpressionKey : IInputExpressionKey
+{
+    IInputExpressionKey IndexKey { get; set; }
+}
+
+public class CollectionInputExpressionKey : InputExpressionKey, ICollectionInputExpressionKey
 {
     public IInputExpressionKey IndexKey { get; set; }
 
@@ -122,5 +127,11 @@ public class CollectionInputExpressionKey : InputExpressionKey, IInputExpression
         }
         return (false, default);
     }
+
+    public IInputExpression GetInputExpression(IEnumerable<IInputExpression> exps)
+    {
+        return this.GetInputExpressions(exps).FirstOrDefault();
+    }
 }
+
 

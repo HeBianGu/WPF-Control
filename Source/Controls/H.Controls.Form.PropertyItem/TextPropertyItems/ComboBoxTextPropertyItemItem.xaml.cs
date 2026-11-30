@@ -69,11 +69,6 @@ public class ComboBoxTextPropertyItem : TextPropertyItem, ISelectSourcePropertyI
         }
     }
 
-    protected override void SetValue(string value)
-    {
-        base.SetValue(value);
-    }
-
     public void RefreshSource()
     {
         this.Collection = this.CreateSource().ToObservable();

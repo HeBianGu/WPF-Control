@@ -116,9 +116,4 @@ public class TextPropertyItem : ObjectPropertyItem<string>
             t = obj?.ToString();
         return true;
     }
-
-    protected override void SetValue(string value)
-    {
-        base.SetValue(value);
-    }
 }
