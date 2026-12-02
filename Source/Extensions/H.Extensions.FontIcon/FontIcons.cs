@@ -623,6 +623,8 @@ public static class FontIcons
     public const string Asterisk = "\uea38"; // 星号。
     public const string ErrorBadge = "\uea39"; // 错误徽标。
     public const string CircleRing = "\uea3a"; // 圆环。
+    public const string AddRect = "\xF407"; // 矩形。
+    public const string AddPolygon = "\xF408"; // 多边形。
     public const string CircleFill = "\uea3b"; // 圆形（实心）。
     public const string MergeCall = "\uea3c"; // 合并通话。
     public const string PrivateCall = "\uea3d"; // 私人通话。
