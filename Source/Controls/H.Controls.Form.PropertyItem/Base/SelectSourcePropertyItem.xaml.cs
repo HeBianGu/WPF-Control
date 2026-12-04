@@ -18,6 +18,10 @@ namespace H.Controls.Form.PropertyItem.Base;
 
 public class SelectSourceItem<T>
 {
+    public SelectSourceItem()
+    {
+        
+    }
     public SelectSourceItem(T key, string value)
     {
         this.Key = key;
