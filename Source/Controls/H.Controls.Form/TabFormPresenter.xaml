@@ -3,13 +3,18 @@
                     xmlns:h="https://github.com/HeBianGu"
                     xmlns:local="clr-namespace:H.Controls.Form">
     <DataTemplate DataType="{x:Type local:TabFormPresenter}">
+     
         <TabControl MinWidth="350"
                     ItemContainerStyle="{DynamicResource {x:Static TabItemKeys.Line}}"
                     ItemsSource="{Binding TabNames}"
                     TabStripPlacement="{Binding TabStripPlacement}">
+            <TabControl.Resources>
+                <ResourceDictionary Source="pack://application:,,,/H.Theme;component/Colors/Light.xaml" />
+            </TabControl.Resources>
             <TabControl.ItemTemplate>
                 <DataTemplate>
                     <TextBlock MinWidth="50"
+                               Margin="5,0"
                                HorizontalAlignment="Center"
                                Text="{Binding}"
                                TextAlignment="Center" />
