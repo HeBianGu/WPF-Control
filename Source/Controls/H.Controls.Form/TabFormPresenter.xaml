@@ -2,15 +2,32 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:h="https://github.com/HeBianGu"
                     xmlns:local="clr-namespace:H.Controls.Form">
+    <!-- 参数分组：透明标题栏 + 加粗标题 + 无边框，供 Form 的 GroupItem 使用 -->
+    <Style x:Key="S.GroupBox.TransparentCaption"
+           BasedOn="{StaticResource {x:Static GroupBoxKeys.Default}}"
+           TargetType="{x:Type GroupBox}">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cattach.CaptionBackground" Value="Transparent" />
+        <Setter Property="HeaderTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock FontWeight="Bold"
+                               Foreground="{DynamicResource {x:Static BrushKeys.ForegroundTitle}}"
+                               Text="{Binding}" />
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <DataTemplate DataType="{x:Type local:TabFormPresenter}">
      
         <TabControl MinWidth="350"
                     ItemContainerStyle="{DynamicResource {x:Static TabItemKeys.Line}}"
                     ItemsSource="{Binding TabNames}"
                     TabStripPlacement="{Binding TabStripPlacement}">
-            <TabControl.Resources>
+            <!--<TabControl.Resources>
                 <ResourceDictionary Source="pack://application:,,,/H.Theme;component/Colors/Light.xaml" />
-            </TabControl.Resources>
+            </TabControl.Resources>-->
             <TabControl.ItemTemplate>
                 <DataTemplate>
                     <TextBlock MinWidth="50"
@@ -32,6 +49,7 @@
                                     SelectObject="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.SelectObject}"
                                     TitleWidth="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.TitleWidth}"
                                     UseClass="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.UseClass}"
+                                    AlternationCount="100"
                                     UseGroup="True"
                                     UsePropertyView="{Binding RelativeSource={RelativeSource AncestorType=TabControl}, Path=DataContext.UsePropertyView}">
                             <ItemsControl.GroupStyle>
@@ -41,10 +59,22 @@
                                             <Setter Property="Template">
                                                 <Setter.Value>
                                                     <ControlTemplate TargetType="{x:Type GroupItem}">
-                                                        <GroupBox Margin="0,0,0,2"
-                                                                  Header="{Binding Path=Name}">
-                                                            <ItemsPresenter Margin="4,0" />
-                                                        </GroupBox>
+                                                        <StackPanel>
+                                                            <Border x:Name="Separator"
+                                                                    Height="1"
+                                                                    Margin="2,6,2,4"
+                                                                    Background="{DynamicResource {x:Static BrushKeys.BorderBrushAssist}}" />
+                                                            <GroupBox Margin="0,0,0,2"
+                                                                      Header="{Binding Path=Name}"
+                                                                      Style="{StaticResource S.GroupBox.TransparentCaption}">
+                                                                <ItemsPresenter Margin="4,0" />
+                                                            </GroupBox>
+                                                        </StackPanel>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="ItemsControl.AlternationIndex" Value="0">
+                                                                <Setter TargetName="Separator" Property="Visibility" Value="Collapsed" />
+                                                            </Trigger>
+                                                        </ControlTemplate.Triggers>
                                                     </ControlTemplate>
                                                 </Setter.Value>
                                             </Setter>
