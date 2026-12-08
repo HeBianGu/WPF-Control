@@ -1,0 +1,1476 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0-windows7.0": {
+      "Microsoft.Extensions.DependencyInjection/8.0.1": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2"
+        },
+        "compile": {
+          "lib/net8.0/Microsoft.Extensions.DependencyInjection.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.Extensions.DependencyInjection.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.2": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
+      "Microsoft.Extensions.Options/7.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "7.0.0",
+          "Microsoft.Extensions.Primitives": "7.0.0"
+        },
+        "compile": {
+          "lib/net7.0/Microsoft.Extensions.Options.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Microsoft.Extensions.Options.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
+      "Microsoft.Extensions.Primitives/7.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/Microsoft.Extensions.Primitives.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Microsoft.Extensions.Primitives.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        }
+      },
+      "Microsoft.Win32.SystemEvents/7.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/net7.0/Microsoft.Win32.SystemEvents.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/Microsoft.Win32.SystemEvents.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net7.0/Microsoft.Win32.SystemEvents.dll": {
+            "assetType": "runtime",
+            "rid": "win"
+          }
+        }
+      },
+      "Microsoft.Xaml.Behaviors.Wpf/1.1.77": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0-windows7.0/Microsoft.Xaml.Behaviors.dll": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0-windows7.0/Microsoft.Xaml.Behaviors.dll": {
+            "related": ".pdb;.xml"
+          }
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "System.Drawing.Common/7.0.0": {
+        "type": "package",
+        "dependencies": {
+          "Microsoft.Win32.SystemEvents": "7.0.0"
+        },
+        "compile": {
+          "lib/net7.0/System.Drawing.Common.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net7.0/System.Drawing.Common.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net6.0/_._": {}
+        },
+        "runtimeTargets": {
+          "runtimes/win/lib/net7.0/System.Drawing.Common.dll": {
+            "assetType": "runtime",
+            "rid": "win"
+          }
+        }
+      },
+      "H.Attach/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.Attach.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Attach.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Common/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Common.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Controls.Adorner/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Attach": "1.3.0",
+          "H.Extensions.Behvaiors": "1.3.0",
+          "H.Extensions.Common": "1.3.0",
+          "H.Extensions.Setting": "1.3.0",
+          "H.Style": "1.3.0",
+          "H.Theme": "1.3.0",
+          "Microsoft.Xaml.Behaviors.Wpf": "1.1.77"
+        },
+        "compile": {
+          "bin/placeholder/H.Controls.Adorner.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Controls.Adorner.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Controls.Form/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Attach": "1.3.0",
+          "H.Extensions.Behvaiors": "1.3.0",
+          "H.Extensions.Mvvm": "1.3.0",
+          "H.Services.Message": "1.3.0",
+          "H.Style": "1.3.0",
+          "H.Theme": "1.3.0",
+          "H.ValueConverter": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Controls.Form.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Controls.Form.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Controls.Form.PropertyItem/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Attach": "1.3.0",
+          "H.Controls.Form": "1.3.0",
+          "H.Extensions.DataBase": "1.3.0",
+          "H.Extensions.FontIcon": "1.3.0",
+          "H.Services.Common": "1.3.0",
+          "H.Style": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Controls.Form.PropertyItem.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Controls.Form.PropertyItem.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Controls.NavigationBox/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Extensions.Common": "1.3.0",
+          "H.Theme": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Controls.NavigationBox.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Controls.NavigationBox.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.ApplicationBase/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Attach": "1.3.0",
+          "H.Extensions.AppPath": "1.3.0",
+          "H.Extensions.Common": "1.3.0",
+          "H.Iocable": "1.3.0",
+          "H.Services.Common": "1.3.0",
+          "H.Services.Identity": "1.3.0",
+          "H.Services.Logger": "1.3.0",
+          "H.Services.Message": "1.3.0",
+          "H.Services.Operation": "1.3.0",
+          "H.Services.Setting": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.ApplicationBase.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.ApplicationBase.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.AppPath/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Services.AppPath": "1.3.0",
+          "H.Services.Identity": "1.3.0",
+          "H.Services.Message": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.AppPath.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.AppPath.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.Behvaiors/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Extensions.Common": "1.3.0",
+          "H.Services.Logger": "1.3.0",
+          "Microsoft.Xaml.Behaviors.Wpf": "1.1.77"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.Behvaiors.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.Behvaiors.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.Common/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.Extensions.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.Common.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.DataBase/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.Extensions.DataBase.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.DataBase.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.FontIcon/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Mvvm": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.FontIcon.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.FontIcon.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.Mail/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Extensions.Setting": "1.3.0",
+          "H.Services.Mail": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.Mail.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.Mail.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.Mvvm/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Mvvm": "1.3.0",
+          "H.ValueConverter": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.Mvvm.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.Mvvm.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.Setting/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Extensions.Mvvm": "1.3.0",
+          "H.Services.AppPath": "1.3.0",
+          "H.Services.Serializable": "1.3.0",
+          "H.Services.Setting": "1.3.0",
+          "Microsoft.Extensions.Options": "7.0.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.Setting.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.Setting.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.StoryBoard/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.Extensions.StoryBoard.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.StoryBoard.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.TextJsonable/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Services.AppPath": "1.3.0",
+          "H.Services.Common": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.TextJsonable.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.TextJsonable.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.Tree/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Extensions.Mvvm": "1.3.0",
+          "H.ValueConverter": "1.3.0",
+          "Microsoft.Xaml.Behaviors.Wpf": "1.1.77"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.Tree.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.Tree.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.Validation/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Extensions.Mvvm": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.Validation.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.Validation.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Extensions.ValueConverter/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Extensions.Common": "1.3.0",
+          "H.Extensions.Validation": "1.3.0",
+          "H.ValueConverter": "1.3.0",
+          "System.Drawing.Common": "7.0.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Extensions.ValueConverter.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Extensions.ValueConverter.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Globalization/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.Globalization.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Globalization.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Iocable/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection": "8.0.1"
+        },
+        "compile": {
+          "bin/placeholder/H.Iocable.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Iocable.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Modules.About/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Controls.Form.PropertyItem": "1.3.0",
+          "H.Extensions.FontIcon": "1.3.0",
+          "H.Extensions.Setting": "1.3.0",
+          "H.Services.Common": "1.3.0",
+          "H.Services.Message": "1.3.0",
+          "H.Services.Setting": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Modules.About.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Modules.About.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Modules.Dependency/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Controls.Form.PropertyItem": "1.3.0",
+          "H.Extensions.FontIcon": "1.3.0",
+          "H.Extensions.Mvvm": "1.3.0",
+          "H.Extensions.Setting": "1.3.0",
+          "H.Services.Common": "1.3.0",
+          "H.Services.Message": "1.3.0",
+          "H.Services.Setting": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Modules.Dependency.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Modules.Dependency.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Modules.Feedback/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Extensions.Behvaiors": "1.3.0",
+          "H.Extensions.FontIcon": "1.3.0",
+          "H.Extensions.Mail": "1.3.0",
+          "H.Extensions.Setting": "1.3.0",
+          "H.Extensions.ValueConverter": "1.3.0",
+          "H.Services.Common": "1.3.0",
+          "H.Services.Mail": "1.3.0",
+          "H.Services.Message": "1.3.0",
+          "H.Style": "1.3.0",
+          "H.Theme": "1.3.0",
+          "H.ValueConverter": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Modules.Feedback.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Modules.Feedback.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Modules.Guide/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Attach": "1.3.0",
+          "H.Controls.Adorner": "1.3.0",
+          "H.Extensions.Common": "1.3.0",
+          "H.Extensions.Setting": "1.3.0",
+          "H.Extensions.StoryBoard": "1.3.0",
+          "H.Services.Common": "1.3.0",
+          "H.Services.Message": "1.3.0",
+          "H.Theme": "1.3.0",
+          "H.ValueConverter": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Modules.Guide.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Modules.Guide.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Modules.Help/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Controls.Form.PropertyItem": "1.3.0",
+          "H.Extensions.FontIcon": "1.3.0",
+          "H.Extensions.Setting": "1.3.0",
+          "H.Presenters.Common": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Modules.Help.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Modules.Help.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Modules.Setting/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Controls.Form": "1.3.0",
+          "H.Controls.Form.PropertyItem": "1.3.0",
+          "H.Controls.NavigationBox": "1.3.0",
+          "H.Extensions.Common": "1.3.0",
+          "H.Extensions.FontIcon": "1.3.0",
+          "H.Extensions.Setting": "1.3.0",
+          "H.Globalization": "1.3.0",
+          "H.Presenters.Common": "1.3.0",
+          "H.Services.Identity": "1.3.0",
+          "H.Style": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Modules.Setting.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Modules.Setting.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Modules.SplashScreen/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Extensions.Common": "1.3.0",
+          "H.Extensions.Setting": "1.3.0",
+          "H.Services.Common": "1.3.0",
+          "H.Style": "1.3.0",
+          "H.Theme": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Modules.SplashScreen.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Modules.SplashScreen.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Modules.Sponsor/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Extensions.FontIcon": "1.3.0",
+          "H.Extensions.Mvvm": "1.3.0",
+          "H.Services.Message": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Modules.Sponsor.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Modules.Sponsor.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Mvvm/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.Mvvm.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Mvvm.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Presenters.Common/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Extensions.Behvaiors": "1.3.0",
+          "H.Extensions.Common": "1.3.0",
+          "H.Extensions.FontIcon": "1.3.0",
+          "H.Extensions.Mvvm": "1.3.0",
+          "H.Extensions.TextJsonable": "1.3.0",
+          "H.Extensions.Tree": "1.3.0",
+          "H.Services.Common": "1.3.0",
+          "H.Services.Message": "1.3.0",
+          "H.Style": "1.3.0",
+          "H.ValueConverter": "1.3.0",
+          "Microsoft.Xaml.Behaviors.Wpf": "1.1.77"
+        },
+        "compile": {
+          "bin/placeholder/H.Presenters.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Presenters.Common.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Services.AppPath/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Iocable": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Services.AppPath.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Services.AppPath.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Services.Common/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Iocable": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Services.Common.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Services.Common.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Services.Identity/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Iocable": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Services.Identity.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Services.Identity.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Services.Logger/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Iocable": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Services.Logger.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Services.Logger.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Services.Mail/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.Services.Mail.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Services.Mail.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Services.Message/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Iocable": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Services.Message.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Services.Message.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Services.Operation/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Iocable": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Services.Operation.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Services.Operation.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Services.Serializable/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Iocable": "1.3.0",
+          "H.Services.Logger": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Services.Serializable.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Services.Serializable.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Services.Setting/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Common": "1.3.0",
+          "H.Iocable": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Services.Setting.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Services.Setting.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Style/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "dependencies": {
+          "H.Attach": "1.3.0",
+          "H.Globalization": "1.3.0",
+          "H.Theme": "1.3.0"
+        },
+        "compile": {
+          "bin/placeholder/H.Style.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Style.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.Theme/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.Theme.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.Theme.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      },
+      "H.ValueConverter/1.3.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/H.ValueConverter.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/H.ValueConverter.dll": {}
+        },
+        "frameworkReferences": [
+          "Microsoft.WindowsDesktop.App.WPF"
+        ]
+      }
+    }
+  },
+  "libraries": {
+    "Microsoft.Extensions.DependencyInjection/8.0.1": {
+      "sha512": "BmANAnR5Xd4Oqw7yQ75xOAYODybZQRzdeNucg7kS5wWKd2PNnMdYtJ2Vciy0QLylRmv42DGl5+AFL9izA6F1Rw==",
+      "type": "package",
+      "path": "microsoft.extensions.dependencyinjection/8.0.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/Microsoft.Extensions.DependencyInjection.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.DependencyInjection.targets",
+        "lib/net462/Microsoft.Extensions.DependencyInjection.dll",
+        "lib/net462/Microsoft.Extensions.DependencyInjection.xml",
+        "lib/net6.0/Microsoft.Extensions.DependencyInjection.dll",
+        "lib/net6.0/Microsoft.Extensions.DependencyInjection.xml",
+        "lib/net7.0/Microsoft.Extensions.DependencyInjection.dll",
+        "lib/net7.0/Microsoft.Extensions.DependencyInjection.xml",
+        "lib/net8.0/Microsoft.Extensions.DependencyInjection.dll",
+        "lib/net8.0/Microsoft.Extensions.DependencyInjection.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.xml",
+        "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.dll",
+        "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.xml",
+        "microsoft.extensions.dependencyinjection.8.0.1.nupkg.sha512",
+        "microsoft.extensions.dependencyinjection.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Extensions.DependencyInjection.Abstractions/8.0.2": {
+      "sha512": "3iE7UF7MQkCv1cxzCahz+Y/guQbTqieyxyaWKhrRO91itI9cOKO76OHeQDahqG4MmW5umr3CcCvGmK92lWNlbg==",
+      "type": "package",
+      "path": "microsoft.extensions.dependencyinjection.abstractions/8.0.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/Microsoft.Extensions.DependencyInjection.Abstractions.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.DependencyInjection.Abstractions.targets",
+        "lib/net462/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net462/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/net6.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net6.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/net7.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net7.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+        "lib/netstandard2.1/Microsoft.Extensions.DependencyInjection.Abstractions.xml",
+        "microsoft.extensions.dependencyinjection.abstractions.8.0.2.nupkg.sha512",
+        "microsoft.extensions.dependencyinjection.abstractions.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Extensions.Options/7.0.0": {
+      "sha512": "lP1yBnTTU42cKpMozuafbvNtQ7QcBjr/CcK3bYOGEMH55Fjt+iecXjT6chR7vbgCMqy3PG3aNQSZgo/EuY/9qQ==",
+      "type": "package",
+      "path": "microsoft.extensions.options/7.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/Microsoft.Extensions.Options.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.Options.targets",
+        "lib/net462/Microsoft.Extensions.Options.dll",
+        "lib/net462/Microsoft.Extensions.Options.xml",
+        "lib/net6.0/Microsoft.Extensions.Options.dll",
+        "lib/net6.0/Microsoft.Extensions.Options.xml",
+        "lib/net7.0/Microsoft.Extensions.Options.dll",
+        "lib/net7.0/Microsoft.Extensions.Options.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Options.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Options.xml",
+        "lib/netstandard2.1/Microsoft.Extensions.Options.dll",
+        "lib/netstandard2.1/Microsoft.Extensions.Options.xml",
+        "microsoft.extensions.options.7.0.0.nupkg.sha512",
+        "microsoft.extensions.options.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Extensions.Primitives/7.0.0": {
+      "sha512": "um1KU5kxcRp3CNuI8o/GrZtD4AIOXDk+RLsytjZ9QPok3ttLUelLKpilVPuaFT3TFjOhSibUAso0odbOaCDj3Q==",
+      "type": "package",
+      "path": "microsoft.extensions.primitives/7.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/Microsoft.Extensions.Primitives.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Extensions.Primitives.targets",
+        "lib/net462/Microsoft.Extensions.Primitives.dll",
+        "lib/net462/Microsoft.Extensions.Primitives.xml",
+        "lib/net6.0/Microsoft.Extensions.Primitives.dll",
+        "lib/net6.0/Microsoft.Extensions.Primitives.xml",
+        "lib/net7.0/Microsoft.Extensions.Primitives.dll",
+        "lib/net7.0/Microsoft.Extensions.Primitives.xml",
+        "lib/netstandard2.0/Microsoft.Extensions.Primitives.dll",
+        "lib/netstandard2.0/Microsoft.Extensions.Primitives.xml",
+        "microsoft.extensions.primitives.7.0.0.nupkg.sha512",
+        "microsoft.extensions.primitives.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Win32.SystemEvents/7.0.0": {
+      "sha512": "2nXPrhdAyAzir0gLl8Yy8S5Mnm/uBSQQA7jEsILOS1MTyS7DbmV1NgViMtvV1sfCD1ebITpNwb1NIinKeJgUVQ==",
+      "type": "package",
+      "path": "microsoft.win32.systemevents/7.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/Microsoft.Win32.SystemEvents.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/Microsoft.Win32.SystemEvents.targets",
+        "lib/net462/Microsoft.Win32.SystemEvents.dll",
+        "lib/net462/Microsoft.Win32.SystemEvents.xml",
+        "lib/net6.0/Microsoft.Win32.SystemEvents.dll",
+        "lib/net6.0/Microsoft.Win32.SystemEvents.xml",
+        "lib/net7.0/Microsoft.Win32.SystemEvents.dll",
+        "lib/net7.0/Microsoft.Win32.SystemEvents.xml",
+        "lib/netstandard2.0/Microsoft.Win32.SystemEvents.dll",
+        "lib/netstandard2.0/Microsoft.Win32.SystemEvents.xml",
+        "microsoft.win32.systemevents.7.0.0.nupkg.sha512",
+        "microsoft.win32.systemevents.nuspec",
+        "runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.dll",
+        "runtimes/win/lib/net6.0/Microsoft.Win32.SystemEvents.xml",
+        "runtimes/win/lib/net7.0/Microsoft.Win32.SystemEvents.dll",
+        "runtimes/win/lib/net7.0/Microsoft.Win32.SystemEvents.xml",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "Microsoft.Xaml.Behaviors.Wpf/1.1.77": {
+      "sha512": "MCu674ZETgU18EbxfwIlRpUPJ02YbZenLsMCXTkpeA7KUBpXfFaOUDlEO+7UWu5AFnUoydg+aQENJkuaZPheMQ==",
+      "type": "package",
+      "path": "microsoft.xaml.behaviors.wpf/1.1.77",
+      "hasTools": true,
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/net462/Design/Microsoft.Xaml.Behaviors.Design.dll",
+        "lib/net462/Design/Microsoft.Xaml.Behaviors.DesignTools.dll",
+        "lib/net462/Microsoft.Xaml.Behaviors.dll",
+        "lib/net462/Microsoft.Xaml.Behaviors.pdb",
+        "lib/net462/Microsoft.Xaml.Behaviors.xml",
+        "lib/net6.0-windows7.0/Design/Microsoft.Xaml.Behaviors.DesignTools.dll",
+        "lib/net6.0-windows7.0/Microsoft.Xaml.Behaviors.dll",
+        "lib/net6.0-windows7.0/Microsoft.Xaml.Behaviors.pdb",
+        "lib/net6.0-windows7.0/Microsoft.Xaml.Behaviors.xml",
+        "microsoft.xaml.behaviors.wpf.1.1.77.nupkg.sha512",
+        "microsoft.xaml.behaviors.wpf.nuspec",
+        "tools/Install.ps1"
+      ]
+    },
+    "System.Drawing.Common/7.0.0": {
+      "sha512": "KIX+oBU38pxkKPxvLcLfIkOV5Ien8ReN78wro7OF5/erwcmortzeFx+iBswlh2Vz6gVne0khocQudGwaO1Ey6A==",
+      "type": "package",
+      "path": "system.drawing.common/7.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "LICENSE.TXT",
+        "THIRD-PARTY-NOTICES.TXT",
+        "buildTransitive/net461/System.Drawing.Common.targets",
+        "buildTransitive/net462/_._",
+        "buildTransitive/net6.0/_._",
+        "buildTransitive/netcoreapp2.0/System.Drawing.Common.targets",
+        "lib/MonoAndroid10/_._",
+        "lib/MonoTouch10/_._",
+        "lib/net462/System.Drawing.Common.dll",
+        "lib/net462/System.Drawing.Common.xml",
+        "lib/net6.0/System.Drawing.Common.dll",
+        "lib/net6.0/System.Drawing.Common.xml",
+        "lib/net7.0/System.Drawing.Common.dll",
+        "lib/net7.0/System.Drawing.Common.xml",
+        "lib/netstandard2.0/System.Drawing.Common.dll",
+        "lib/netstandard2.0/System.Drawing.Common.xml",
+        "lib/xamarinios10/_._",
+        "lib/xamarinmac20/_._",
+        "lib/xamarintvos10/_._",
+        "lib/xamarinwatchos10/_._",
+        "runtimes/win/lib/net6.0/System.Drawing.Common.dll",
+        "runtimes/win/lib/net6.0/System.Drawing.Common.xml",
+        "runtimes/win/lib/net7.0/System.Drawing.Common.dll",
+        "runtimes/win/lib/net7.0/System.Drawing.Common.xml",
+        "system.drawing.common.7.0.0.nupkg.sha512",
+        "system.drawing.common.nuspec",
+        "useSharedDesignerContext.txt"
+      ]
+    },
+    "H.Attach/1.3.0": {
+      "type": "project",
+      "path": "../../Base/H.Attach/H.Attach.csproj",
+      "msbuildProject": "../../Base/H.Attach/H.Attach.csproj"
+    },
+    "H.Common/1.3.0": {
+      "type": "project",
+      "path": "../../Common/H.Common/H.Common.csproj",
+      "msbuildProject": "../../Common/H.Common/H.Common.csproj"
+    },
+    "H.Controls.Adorner/1.3.0": {
+      "type": "project",
+      "path": "../../Controls/H.Controls.Adorner/H.Controls.Adorner.csproj",
+      "msbuildProject": "../../Controls/H.Controls.Adorner/H.Controls.Adorner.csproj"
+    },
+    "H.Controls.Form/1.3.0": {
+      "type": "project",
+      "path": "../../Controls/H.Controls.Form/H.Controls.Form.csproj",
+      "msbuildProject": "../../Controls/H.Controls.Form/H.Controls.Form.csproj"
+    },
+    "H.Controls.Form.PropertyItem/1.3.0": {
+      "type": "project",
+      "path": "../../Controls/H.Controls.Form.PropertyItem/H.Controls.Form.PropertyItem.csproj",
+      "msbuildProject": "../../Controls/H.Controls.Form.PropertyItem/H.Controls.Form.PropertyItem.csproj"
+    },
+    "H.Controls.NavigationBox/1.3.0": {
+      "type": "project",
+      "path": "../../Controls/H.Controls.NavigationBox/H.Controls.NavigationBox.csproj",
+      "msbuildProject": "../../Controls/H.Controls.NavigationBox/H.Controls.NavigationBox.csproj"
+    },
+    "H.Extensions.ApplicationBase/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.ApplicationBase/H.Extensions.ApplicationBase.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.ApplicationBase/H.Extensions.ApplicationBase.csproj"
+    },
+    "H.Extensions.AppPath/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.AppPath/H.Extensions.AppPath.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.AppPath/H.Extensions.AppPath.csproj"
+    },
+    "H.Extensions.Behvaiors/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.Behvaiors/H.Extensions.Behvaiors.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.Behvaiors/H.Extensions.Behvaiors.csproj"
+    },
+    "H.Extensions.Common/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.Common/H.Extensions.Common.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.Common/H.Extensions.Common.csproj"
+    },
+    "H.Extensions.DataBase/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.DataBase/H.Extensions.DataBase.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.DataBase/H.Extensions.DataBase.csproj"
+    },
+    "H.Extensions.FontIcon/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.FontIcon/H.Extensions.FontIcon.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.FontIcon/H.Extensions.FontIcon.csproj"
+    },
+    "H.Extensions.Mail/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.Mail/H.Extensions.Mail.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.Mail/H.Extensions.Mail.csproj"
+    },
+    "H.Extensions.Mvvm/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.Mvvm/H.Extensions.Mvvm.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.Mvvm/H.Extensions.Mvvm.csproj"
+    },
+    "H.Extensions.Setting/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.Setting/H.Extensions.Setting.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.Setting/H.Extensions.Setting.csproj"
+    },
+    "H.Extensions.StoryBoard/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.StoryBoard/H.Extensions.StoryBoard.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.StoryBoard/H.Extensions.StoryBoard.csproj"
+    },
+    "H.Extensions.TextJsonable/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.TextJsonable/H.Extensions.TextJsonable.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.TextJsonable/H.Extensions.TextJsonable.csproj"
+    },
+    "H.Extensions.Tree/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.Tree/H.Extensions.Tree.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.Tree/H.Extensions.Tree.csproj"
+    },
+    "H.Extensions.Validation/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.Validation/H.Extensions.Validation.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.Validation/H.Extensions.Validation.csproj"
+    },
+    "H.Extensions.ValueConverter/1.3.0": {
+      "type": "project",
+      "path": "../../Extensions/H.Extensions.ValueConverter/H.Extensions.ValueConverter.csproj",
+      "msbuildProject": "../../Extensions/H.Extensions.ValueConverter/H.Extensions.ValueConverter.csproj"
+    },
+    "H.Globalization/1.3.0": {
+      "type": "project",
+      "path": "../../Base/H.Globalization/H.Globalization.csproj",
+      "msbuildProject": "../../Base/H.Globalization/H.Globalization.csproj"
+    },
+    "H.Iocable/1.3.0": {
+      "type": "project",
+      "path": "../../Providers/H.Iocable/H.Iocable.csproj",
+      "msbuildProject": "../../Providers/H.Iocable/H.Iocable.csproj"
+    },
+    "H.Modules.About/1.3.0": {
+      "type": "project",
+      "path": "../../Modules/H.Modules.About/H.Modules.About.csproj",
+      "msbuildProject": "../../Modules/H.Modules.About/H.Modules.About.csproj"
+    },
+    "H.Modules.Dependency/1.3.0": {
+      "type": "project",
+      "path": "../../Modules/H.Modules.Dependency/H.Modules.Dependency.csproj",
+      "msbuildProject": "../../Modules/H.Modules.Dependency/H.Modules.Dependency.csproj"
+    },
+    "H.Modules.Feedback/1.3.0": {
+      "type": "project",
+      "path": "../../Modules/H.Modules.Feedback/H.Modules.Feedback.csproj",
+      "msbuildProject": "../../Modules/H.Modules.Feedback/H.Modules.Feedback.csproj"
+    },
+    "H.Modules.Guide/1.3.0": {
+      "type": "project",
+      "path": "../../Modules/H.Modules.Guide/H.Modules.Guide.csproj",
+      "msbuildProject": "../../Modules/H.Modules.Guide/H.Modules.Guide.csproj"
+    },
+    "H.Modules.Help/1.3.0": {
+      "type": "project",
+      "path": "../../Modules/H.Modules.Help/H.Modules.Help.csproj",
+      "msbuildProject": "../../Modules/H.Modules.Help/H.Modules.Help.csproj"
+    },
+    "H.Modules.Setting/1.3.0": {
+      "type": "project",
+      "path": "../../Modules/H.Modules.Setting/H.Modules.Setting.csproj",
+      "msbuildProject": "../../Modules/H.Modules.Setting/H.Modules.Setting.csproj"
+    },
+    "H.Modules.SplashScreen/1.3.0": {
+      "type": "project",
+      "path": "../../Modules/H.Modules.SplashScreen/H.Modules.SplashScreen.csproj",
+      "msbuildProject": "../../Modules/H.Modules.SplashScreen/H.Modules.SplashScreen.csproj"
+    },
+    "H.Modules.Sponsor/1.3.0": {
+      "type": "project",
+      "path": "../../Modules/H.Modules.Sponsor/H.Modules.Sponsor.csproj",
+      "msbuildProject": "../../Modules/H.Modules.Sponsor/H.Modules.Sponsor.csproj"
+    },
+    "H.Mvvm/1.3.0": {
+      "type": "project",
+      "path": "../../Base/H.Mvvm/H.Mvvm.csproj",
+      "msbuildProject": "../../Base/H.Mvvm/H.Mvvm.csproj"
+    },
+    "H.Presenters.Common/1.3.0": {
+      "type": "project",
+      "path": "../../Presenters/H.Presenters.Common/H.Presenters.Common.csproj",
+      "msbuildProject": "../../Presenters/H.Presenters.Common/H.Presenters.Common.csproj"
+    },
+    "H.Services.AppPath/1.3.0": {
+      "type": "project",
+      "path": "../../Services/H.Services.AppPath/H.Services.AppPath.csproj",
+      "msbuildProject": "../../Services/H.Services.AppPath/H.Services.AppPath.csproj"
+    },
+    "H.Services.Common/1.3.0": {
+      "type": "project",
+      "path": "../../Services/H.Services.Common/H.Services.Common.csproj",
+      "msbuildProject": "../../Services/H.Services.Common/H.Services.Common.csproj"
+    },
+    "H.Services.Identity/1.3.0": {
+      "type": "project",
+      "path": "../../Services/H.Services.Identity/H.Services.Identity.csproj",
+      "msbuildProject": "../../Services/H.Services.Identity/H.Services.Identity.csproj"
+    },
+    "H.Services.Logger/1.3.0": {
+      "type": "project",
+      "path": "../../Services/H.Services.Logger/H.Services.Logger.csproj",
+      "msbuildProject": "../../Services/H.Services.Logger/H.Services.Logger.csproj"
+    },
+    "H.Services.Mail/1.3.0": {
+      "type": "project",
+      "path": "../../Services/H.Services.Mail/H.Services.Mail.csproj",
+      "msbuildProject": "../../Services/H.Services.Mail/H.Services.Mail.csproj"
+    },
+    "H.Services.Message/1.3.0": {
+      "type": "project",
+      "path": "../../Services/H.Services.Message/H.Services.Message.csproj",
+      "msbuildProject": "../../Services/H.Services.Message/H.Services.Message.csproj"
+    },
+    "H.Services.Operation/1.3.0": {
+      "type": "project",
+      "path": "../../Services/H.Services.Operation/H.Services.Operation.csproj",
+      "msbuildProject": "../../Services/H.Services.Operation/H.Services.Operation.csproj"
+    },
+    "H.Services.Serializable/1.3.0": {
+      "type": "project",
+      "path": "../../Services/H.Services.Serializable/H.Services.Serializable.csproj",
+      "msbuildProject": "../../Services/H.Services.Serializable/H.Services.Serializable.csproj"
+    },
+    "H.Services.Setting/1.3.0": {
+      "type": "project",
+      "path": "../../Services/H.Services.Setting/H.Services.Setting.csproj",
+      "msbuildProject": "../../Services/H.Services.Setting/H.Services.Setting.csproj"
+    },
+    "H.Style/1.3.0": {
+      "type": "project",
+      "path": "../../Styles/H.Style/H.Style.csproj",
+      "msbuildProject": "../../Styles/H.Style/H.Style.csproj"
+    },
+    "H.Theme/1.3.0": {
+      "type": "project",
+      "path": "../../Themes/H.Theme/H.Theme.csproj",
+      "msbuildProject": "../../Themes/H.Theme/H.Theme.csproj"
+    },
+    "H.ValueConverter/1.3.0": {
+      "type": "project",
+      "path": "../../Base/H.ValueConverter/H.ValueConverter.csproj",
+      "msbuildProject": "../../Base/H.ValueConverter/H.ValueConverter.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net8.0-windows7.0": [
+      "H.Extensions.ApplicationBase >= 1.3.0",
+      "H.Modules.About >= 1.3.0",
+      "H.Modules.Dependency >= 1.3.0",
+      "H.Modules.Feedback >= 1.3.0",
+      "H.Modules.Guide >= 1.3.0",
+      "H.Modules.Help >= 1.3.0",
+      "H.Modules.Setting >= 1.3.0",
+      "H.Modules.SplashScreen >= 1.3.0",
+      "H.Modules.Sponsor >= 1.3.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\win\\.nuget\\packages\\": {},
+    "E:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+  },
+  "project": {
+    "version": "1.3.0",
+    "restore": {
+      "projectUniqueName": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\ApplicationBases\\H.ApplicationBases.Modules\\H.ApplicationBases.Modules.csproj",
+      "projectName": "H.ApplicationBases.Modules",
+      "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\ApplicationBases\\H.ApplicationBases.Modules\\H.ApplicationBases.Modules.csproj",
+      "packagesPath": "C:\\Users\\win\\.nuget\\packages\\",
+      "outputPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\ApplicationBases\\H.ApplicationBases.Modules\\obj-verify/",
+      "projectStyle": "PackageReference",
+      "crossTargeting": true,
+      "fallbackFolders": [
+        "E:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
+      "configFilePaths": [
+        "C:\\Users\\win\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0-windows"
+      ],
+      "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
+        "http://27.154.55.14:8086/api/v4/projects/289/packages/nuget/index.json": {},
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "projectReferences": {
+            "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Extensions\\H.Extensions.ApplicationBase\\H.Extensions.ApplicationBase.csproj": {
+              "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Extensions\\H.Extensions.ApplicationBase\\H.Extensions.ApplicationBase.csproj"
+            },
+            "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.About\\H.Modules.About.csproj": {
+              "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.About\\H.Modules.About.csproj"
+            },
+            "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Dependency\\H.Modules.Dependency.csproj": {
+              "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Dependency\\H.Modules.Dependency.csproj"
+            },
+            "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Feedback\\H.Modules.Feedback.csproj": {
+              "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Feedback\\H.Modules.Feedback.csproj"
+            },
+            "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Guide\\H.Modules.Guide.csproj": {
+              "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Guide\\H.Modules.Guide.csproj"
+            },
+            "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Help\\H.Modules.Help.csproj": {
+              "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Help\\H.Modules.Help.csproj"
+            },
+            "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Setting\\H.Modules.Setting.csproj": {
+              "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Setting\\H.Modules.Setting.csproj"
+            },
+            "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.SplashScreen\\H.Modules.SplashScreen.csproj": {
+              "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.SplashScreen\\H.Modules.SplashScreen.csproj"
+            },
+            "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Sponsor\\H.Modules.Sponsor.csproj": {
+              "projectPath": "D:\\GitHub\\WPF-VisionMaster\\Source\\WPF-CommercialControl\\Source\\WPF-Control\\Source\\Modules\\H.Modules.Sponsor\\H.Modules.Sponsor.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "false",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      },
+      "SdkAnalysisLevel": "9.0.300"
+    },
+    "frameworks": {
+      "net8.0-windows7.0": {
+        "targetAlias": "net8.0-windows",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          },
+          "Microsoft.WindowsDesktop.App.WPF": {
+            "privateAssets": "none"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.315/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

@@ -15,9 +15,9 @@ namespace H.Modules.Plugin;
 
 public static class PluginManager
 {
-    public static IEnumerable<T> GetPluginInstances<T>()
+    public static IEnumerable<T> GetPluginInstances<T>(Predicate<Assembly> predicate = null)
     {
-        var where = GetPluginAssemblies();
+        var where = GetPluginAssemblies(predicate);
         foreach (var item in where)
         {
             foreach (var instance in item.GetInstances<T>())
@@ -26,14 +26,14 @@ public static class PluginManager
             }
         }
     }
-    public static IEnumerable<Assembly> GetPluginAssemblies()
+    public static IEnumerable<Assembly> GetPluginAssemblies(Predicate<Assembly> predicate = null)
     {
         List<Assembly> result = new List<Assembly>();
         foreach (var item in AppDomianPaths.Plugin.GetAssemblies())
         {
             try
             {
-                if (item.GetCustomAttribute<PluginAttribute>() != null)
+                if (item.GetCustomAttribute<PluginAttribute>() != null && (predicate == null || predicate(item)))
                     result.Add(item);
             }
             catch (Exception ex)
