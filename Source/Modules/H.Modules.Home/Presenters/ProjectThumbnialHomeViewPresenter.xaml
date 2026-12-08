@@ -45,8 +45,7 @@
                             <Setter Property="ItemsPanel">
                                 <Setter.Value>
                                     <ItemsPanelTemplate>
-                                        <WrapPanel HorizontalAlignment="Center"
-                                                   Orientation="Horizontal" />
+                                        <UniformGrid Columns="4" VerticalAlignment="Top"/>
                                     </ItemsPanelTemplate>
                                 </Setter.Value>
                             </Setter>
