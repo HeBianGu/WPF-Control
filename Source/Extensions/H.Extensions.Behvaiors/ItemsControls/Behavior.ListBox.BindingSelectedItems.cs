@@ -10,6 +10,7 @@ using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Windows.Threading;
 using System.Collections;
+using System.Linq;
 
 namespace H.Extensions.Behvaiors.ItemsControls;
 
@@ -49,20 +50,14 @@ public class ListBoxBindingSelectedItemsBehavior : Behavior<ListBox>
         try
         {
             IList selectedItems = this.SelectedItems;
-            if (selectedItems != null)
-            {
-                for (int i = selectedItems.Count - 1; i >= 0; i--)
-                {
-                    if (!listBox.Items.Contains(selectedItems[i]))
-                        selectedItems.RemoveAt(i);
-                }
-            }
-
             listBox.SelectedItems.Clear();
             if (selectedItems != null)
             {
-                foreach (object item in selectedItems)
-                    listBox.SelectedItems.Add(item);
+                foreach (object item in selectedItems.Cast<object>().ToList())
+                {
+                    if (listBox.Items.Contains(item))
+                        listBox.SelectedItems.Add(item);
+                }
             }
         }
         finally
