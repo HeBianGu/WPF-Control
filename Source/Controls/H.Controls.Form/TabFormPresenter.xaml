@@ -39,7 +39,7 @@
             </TabControl.ItemTemplate>
             <TabControl.ContentTemplate>
                 <DataTemplate>
-                    <Border Padding="2"
+                    <Border Padding="10 6"
                             BorderBrush="{DynamicResource {x:Static BrushKeys.BorderBrush}}"
                             BorderThickness="1"
                             CornerRadius="{DynamicResource {x:Static LayoutKeys.CornerRadius}}">

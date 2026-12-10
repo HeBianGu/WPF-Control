@@ -49,7 +49,14 @@ public class NameKey
     public override bool Equals(object obj)
     {
         if (obj is NameKey infoWrapper)
+        {
+            if (this.ID == null || infoWrapper.ID == null)
+                return false;
+            if (this.Name == null || infoWrapper.Name == null)
+                return false;
             return this.ID.Equals(infoWrapper.ID) && this.Name.Equals(infoWrapper.Name);
+        }
+
         return false;
     }
 

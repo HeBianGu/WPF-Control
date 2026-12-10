@@ -34,7 +34,7 @@
                             CornerRadius="{DynamicResource {x:Static LayoutKeys.CornerRadius}}">
                         <ListBox MinWidth="200"
                                  Margin="5"
-                                 ItemsSource="{Binding Source={StaticResource GroupedNodeDatas}}">
+                                 ItemsSource="{Binding Collection}">
                             <b:Interaction.Triggers>
                                 <b:EventTrigger EventName="MouseDoubleClick">
                                     <b:InvokeCommandAction Command="{Binding MouseDoubleClickCommand}"

@@ -12,6 +12,23 @@ using System.Windows.Controls.Primitives;
 namespace H.Controls.Form.PropertyItem.TextPropertyItems;
 
 /// <summary>
+/// 允许在下拉预设之外直接输入自定义文本的分隔符编辑器。
+/// </summary>
+public class FreeTextComboBoxPropertyItem : ComboBoxTextPropertyItem
+{
+    public FreeTextComboBoxPropertyItem(PropertyInfo property, object obj) : base(property, obj)
+    {
+
+    }
+
+    protected override bool CheckType(string value, out string error)
+    {
+        error = null;
+        return true;
+    }
+}
+
+/// <summary>
 /// 支持输入文本和选择参数两种方式，输入文本的TypeConverter需要包含在集合中
 /// </summary>
 public class ComboBoxTextPropertyItem : TextPropertyItem, ISelectSourcePropertyItem
