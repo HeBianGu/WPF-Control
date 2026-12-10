@@ -33,4 +33,9 @@ public static class AppDomianPathExtensions
     {
         return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, relativePath);
     }
+
+    public static string ToAssets(this string relativePath)
+    {
+        return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, AppDomianPaths.Assets, relativePath);
+    }
 }

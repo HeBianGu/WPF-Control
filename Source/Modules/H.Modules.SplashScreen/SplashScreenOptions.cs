@@ -20,6 +20,7 @@ public interface ISplashScreenOptions : ISettable
     string Product { get; set; }
     int SleepMicroseconds { get; set; }
     string Sub { get; set; }
+    string Background { get; set; }
 }
 
 [Display(Name = "启动页面", GroupName = SettingGroupNames.GroupSystem, Description = "启动页面设置信息")]
@@ -56,19 +57,6 @@ public class SplashScreenOptions : IocOptionInstance<SplashScreenOptions>, ISpla
             RaisePropertyChanged();
         }
     }
-
-    //private double _productFontSize = 50;
-    //[JsonIgnore]
-    //[Display(Name = "字体大小")]
-    //public double ProductFontSize
-    //{
-    //    get { return _productFontSize; }
-    //    set
-    //    {
-    //        _productFontSize = value;
-    //        RaisePropertyChanged();
-    //    }
-    //}
 
     private double _subFontSize = 20;
     [ReadOnly(true)]
