@@ -25,7 +25,7 @@ public interface IInputExpressionKey
 
     string DisplayName { get; }
 
-    (bool success, object value) GetInputValue(IEnumerable<IInputExpression> exps);
+    (bool success, object value) GetInputValue(IEnumerable<IInputExpression> exps, Type hitType = null);
 
     IEnumerable<IInputExpression> GetInputExpressions(IEnumerable<IInputExpression> exps);
 

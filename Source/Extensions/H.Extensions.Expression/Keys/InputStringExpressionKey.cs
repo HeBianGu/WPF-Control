@@ -32,7 +32,7 @@ public class InputStringExpressionKey : InputExpressionKey, IInputStringExpressi
         return (r, result);
     }
 
-    public override (bool success, object value) GetInputValue(IEnumerable<IInputExpression> exps)
+    public override (bool success, object value) GetInputValue(IEnumerable<IInputExpression> exps, Type hitType = null)
     {
         return (true, this.Value);
     }

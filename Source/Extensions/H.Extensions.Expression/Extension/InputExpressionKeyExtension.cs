@@ -26,7 +26,7 @@ public static class InputExpressionKeyExtension
                 return (true, value);
         }
 
-        var r = key.GetInputValue(exps);
+        var r = key.GetInputValue(exps, typeof(T));
         if (!r.success)
             return (false, default);
         if (r.value is T tValue)
