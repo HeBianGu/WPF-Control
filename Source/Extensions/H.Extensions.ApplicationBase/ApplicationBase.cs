@@ -157,6 +157,9 @@ public abstract partial class ApplicationBase : Application, IConfigureableAppli
                 exception = invocation.InnerException;
             else if (exception is AggregateException aggregate && aggregate.InnerExceptions.Count == 1)
                 exception = aggregate.InnerExceptions[0];
+            // XamlParseException 的外层消息缺少绑定等真实原因，需拆到 InnerException 才能展示。
+            else if (exception is System.Windows.Markup.XamlParseException { InnerException: not null } xaml)
+                exception = xaml.InnerException;
             else
                 return exception;
         }

@@ -53,12 +53,14 @@ namespace H.Modules.Messages.Dialog
         public async Task<bool?> ShowDialog(UIElement owner = null)
         {
             IocLog.Info(this.Title);
+            // 必须在显示与启动等待之前复位，否则快速关闭时 Set 先于 Reset 发生，
+            // 导致 Reset 清掉信号使 WaitOne 永久阻塞。
+            _waitHandle.Reset();
             UIElement child = PresenterAdorner.GetAdonerElement(owner);
             AdornerLayer layer = AdornerLayer.GetAdornerLayer(child);
             PresenterAdorner adorner = new PresenterAdorner(child, this);
             layer.Add(adorner);
             await this.TransactionShow(adorner);
-            _waitHandle.Reset();
             return await Task.Run(() =>
             {
                 _waitHandle.WaitOne();
@@ -114,20 +116,36 @@ namespace H.Modules.Messages.Dialog
 
         public void Close()
         {
-            Application.Current.Dispatcher.Invoke(async () =>
+            try
             {
-                UIElement child = PresenterAdorner.GetAdonerElement();
-                AdornerLayer layer = AdornerLayer.GetAdornerLayer(child);
-                System.Collections.Generic.IEnumerable<PresenterAdorner> adorners = layer.GetAdorners(child)?.OfType<PresenterAdorner>().Where(x => x.Presenter == this);
-                if (adorners == null)
-                    return;
-                foreach (PresenterAdorner adorner in adorners)
+                Application.Current.Dispatcher.Invoke(async () =>
                 {
-                    await this.TransactionClose(adorner);
-                    layer.Remove(adorner);
-                }
+                    try
+                    {
+                        UIElement child = PresenterAdorner.GetAdonerElement();
+                        AdornerLayer layer = child == null ? null : AdornerLayer.GetAdornerLayer(child);
+                        System.Collections.Generic.IEnumerable<PresenterAdorner> adorners = layer?.GetAdorners(child)?.OfType<PresenterAdorner>().Where(x => x.Presenter == this);
+                        if (adorners != null)
+                        {
+                            foreach (PresenterAdorner adorner in adorners)
+                            {
+                                await this.TransactionClose(adorner);
+                                layer.Remove(adorner);
+                            }
+                        }
+                    }
+                    finally
+                    {
+                        // 找不到 adorner 或关闭动画异常时也必须发信号，否则 ShowDialog 的 WaitOne 永久阻塞。
+                        _waitHandle.Set();
+                    }
+                });
+            }
+            finally
+            {
+                // 调度本身失败（如正在关闭、Application.Current 为空）时的兜底；ManualResetEvent.Set 可重复调用。
                 _waitHandle.Set();
-            });
+            }
         }
 
         public Func<Task<bool>> CanSumit { get; set; }
