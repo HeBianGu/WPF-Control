@@ -45,6 +45,38 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="{ComponentResourceKey ResourceId=S.FontIconToggleButton.DisabledLine,
+                                        TypeInTargetAssembly={x:Type local:FontIconToggleButtonKeys}}"
+           BasedOn="{StaticResource S.Control.Base}"
+           TargetType="{x:Type local:FontIconToggleButton}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border Style="{StaticResource S.Border.TemplatedParent}">
+                        <Grid>
+                            <ContentPresenter RecognizesAccessKey="True"
+                                              Style="{StaticResource S.ContentPresenter.TemplatedParent}" />
+                            <!--  禁用斜线：默认隐藏  -->
+                            <Line x:Name="l" IsHitTestVisible="False"
+                                  Stretch="Fill"
+                                  Stroke="{TemplateBinding Foreground}"
+                                  StrokeThickness="1.5"
+                                  Visibility="Collapsed"
+                                  X1="0"
+                                  X2="1"
+                                  Y1="0"
+                                  Y2="1" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="False">
+                            <Setter TargetName="l" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <Style x:Key="{ComponentResourceKey ResourceId=S.FontIconToggleButton.Switch,
                                         TypeInTargetAssembly={x:Type local:FontIconToggleButtonKeys}}"
            BasedOn="{StaticResource S.Control.Base}"
