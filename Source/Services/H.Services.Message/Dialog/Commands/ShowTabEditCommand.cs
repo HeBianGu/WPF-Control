@@ -18,7 +18,8 @@ public class ShowTabEditCommand : ShowMessageDialogCommandBase
 
     public override async Task ExecuteAsync(object parameter)
     {
-        await IocMessage.Form.ShowTabEdit(this.Value ?? parameter, x => this.Invoke(x), this.UseModelState ? null : x => true, x => x.UseGroupNames = TabNames);
+        await IocMessage.Form.ShowTabEdit(parameter);
+        await IocMessage.Form.ShowTabEdit(this.Value ?? parameter, x => this.Invoke(x), this.UseModelState ? null : x => true, x => x.UseTabNames = TabNames);
     }
     public override bool CanExecute(object parameter)
     {

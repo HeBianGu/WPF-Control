@@ -56,16 +56,16 @@
                         <Grid>
                             <ContentPresenter RecognizesAccessKey="True"
                                               Style="{StaticResource S.ContentPresenter.TemplatedParent}" />
-                            <!--  禁用斜线：默认隐藏  -->
                             <Line x:Name="l" IsHitTestVisible="False"
                                   Stretch="Fill"
                                   Stroke="{TemplateBinding Foreground}"
                                   StrokeThickness="1.5"
-                                  Visibility="Collapsed"
+                                  Visibility="Visible"
                                   X1="0"
                                   X2="1"
                                   Y1="0"
                                   Y2="1" />
+                            <!--<Separator HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>-->
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
