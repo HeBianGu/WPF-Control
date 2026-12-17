@@ -184,7 +184,7 @@ public class DataGridAutoColumnBehavior : Behavior<DataGrid>
             string name = display?.Name ?? p.Name;
             column.Header = this.Type.GetPropertyNameResx(p.Name, name) ?? name;
             columnAttribute?.ApplyTo(column, dataGrid);
-            column.IsReadOnly = column.IsReadOnly || readOnly?.IsReadOnly == true || p.SetMethod?.IsPublic != true;
+            column.IsReadOnly = column.IsReadOnly || readOnly?.IsReadOnly == true || p.SetMethod?.IsPublic != true || !p.CanWrite;
             if (column is DataGridBoundColumn || column is DataGridComboBoxColumn)
             {
                 Binding binding = new Binding();

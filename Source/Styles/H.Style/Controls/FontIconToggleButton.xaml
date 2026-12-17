@@ -56,13 +56,15 @@
                         <Grid>
                             <ContentPresenter RecognizesAccessKey="True"
                                               Style="{StaticResource S.ContentPresenter.TemplatedParent}" />
-                            <Line x:Name="l" IsHitTestVisible="False"
+                            <Line x:Name="l"
+                                  Margin="10"
+                                  IsHitTestVisible="False"
                                   Stretch="Fill"
                                   Stroke="{TemplateBinding Foreground}"
                                   StrokeThickness="1.5"
-                                  Visibility="Visible"
-                                  X1="0"
-                                  X2="1"
+                                  Visibility="Collapsed"
+                                  X1="1"
+                                  X2="0"
                                   Y1="0"
                                   Y2="1" />
                             <!--<Separator HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>-->
@@ -70,7 +72,8 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="False">
-                            <Setter TargetName="l" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="l" Property="Visibility" Value="Visible" />
+                            <Setter Property="Opacity" Value="0.9"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

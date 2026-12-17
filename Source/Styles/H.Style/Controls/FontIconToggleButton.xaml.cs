@@ -38,6 +38,6 @@ public class FontIconToggleButtonKeys
 {
     public static ComponentResourceKey Default => new ComponentResourceKey(typeof(FontIconToggleButtonKeys), "S.FontIconToggleButton.Default");
     public static ComponentResourceKey Switch => new ComponentResourceKey(typeof(FontIconToggleButtonKeys), "S.FontIconToggleButton.Switch");
-    public static ComponentResourceKey DisabledLine => new ComponentResourceKey(typeof(ToggleButtonKeys), "S.ToggleButton.DisabledLine");
+    public static ComponentResourceKey DisabledLine => new ComponentResourceKey(typeof(FontIconToggleButtonKeys), "S.FontIconToggleButton.DisabledLine");
 
 }
