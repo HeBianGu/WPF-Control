@@ -8,6 +8,7 @@
 
 using H.Extensions.Common;
 using H.Extensions.Expressions.Keys;
+using H.Extensions.Expressions.Expressions;
 using System.Collections;
 using System.Windows;
 
@@ -34,21 +35,11 @@ public static class InputExpressionKeyExtension
         return (false, default);
     }
 
-    //public static (bool success, object value) GetInputValue(this IInputExpressionKey key, IEnumerable<IInputExpression> exps)
-    //{
-    //    return key.GetInputValue(exps);
-    //}
-
-    //public static (bool success, T value) GetInputValue<T>(this IInputExpressionKey key, IEnumerable<IInputExpression> exps)
-    //{
-    //    return key.GetInputValue<T>(exps);
-    //}
-
     public static (bool success, T value) GetInputValue<T>(this IInputExpressionKey key, IGetFromInputExpressionKeysable fkeys)
     {
         var froms = fkeys.GetFromInputExpressions();
         if (fkeys is IGetInputExpressionsable keys)
-            froms = froms.Concat(keys.GetInputExpressions());
+            froms = froms.Concat(keys.GetThisInputExpressions());
         return key.GetInputValue<T>(froms);
     }
 
@@ -80,11 +71,6 @@ public static class InputExpressionKeyExtension
         return key.GetInputExpressions(exps);
     }
 
-    //public static IEnumerable<IInputExpression> GetInputExpressions(this IInputExpressionKey key, IEnumerable<IInputExpression> exps)
-    //{
-    //    return exps.Where(x => x.ToKey().Equals(key));
-    //}
-
     public static IInputExpression GetExpression(this IGetFromInputExpressionKeysable gexp, IInputExpressionKey key)
     {
         return gexp.GetExpressions(key).FirstOrDefault();
@@ -100,6 +86,18 @@ public static class InputExpressionKeyExtension
         return gexp.GetInputExpressions().Where(x => predicate == null || predicate(x)).Select(x => x.ToKey());
     }
 
+    public static IEnumerable<ThisInputExpression> GetThisInputExpressions(this IGetInputExpressionsable gexp, Predicate<IInputExpression> predicate = null)
+    {
+        return gexp.GetInputExpressions().Where(x => predicate == null || predicate(x))
+            .Select(x => x is ThisInputExpression ti ? ti : new ThisInputExpression(x));
+    }
+
+
+    public static IEnumerable<IThisInputExpressionKey> GetThisKeys(this IGetInputExpressionsable gexp, Predicate<IInputExpression> predicate = null)
+    {
+        return gexp.GetThisInputExpressions(predicate).Select(x => x.ToKey());
+    }
+
     public static IEnumerable<IInputExpressionKey> GetKeys<T>(this IGetInputExpressionsable gexp, Predicate<IInputExpression> predicate = null)
     {
         return gexp.GetKeys(x => x.TargetDataType.IsTargetDataType<T>() && predicate?.Invoke(x) != false);
@@ -109,7 +107,7 @@ public static class InputExpressionKeyExtension
     {
         var fkeys = fexp.GetFromKeys(x => x.TargetDataType.IsTargetDataType<T>());
         if (cthis && fexp is IGetInputExpressionsable gexp)
-            fkeys = fkeys.Concat(gexp.GetKeys(x => x.TargetDataType.IsTargetDataType<T>()));
+            fkeys = fkeys.Concat(gexp.GetThisKeys(x => x.TargetDataType.IsTargetDataType<T>()));
         return fkeys;
     }
 

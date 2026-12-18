@@ -25,6 +25,8 @@ public class InputExpressionKeyTypeConverter : TypeConverter
     {
         if (value is string str)
         {
+            if (str.Contains('{') && str.Contains('}'))
+                return new TextFormatExpressionKey() { Format = str };
             if (str == InheritanceInputExpressionKey.NAME)
                 return new InheritanceInputExpressionKey();
             if (double.TryParse(str, out double dvalue))
@@ -67,6 +69,8 @@ public class InputExpressionKeyTypeConverter : TypeConverter
     {
         if (destinationType == typeof(string))
         {
+            if (value is TextFormatExpressionKey formatKey)
+                return formatKey.Format;
             if (value is InputStringExpressionKey primitiveExpressionKey)
                 return $"{primitiveExpressionKey.Value}";
             if (value is InheritanceInputExpressionKey inheritanceExpressionKey)
