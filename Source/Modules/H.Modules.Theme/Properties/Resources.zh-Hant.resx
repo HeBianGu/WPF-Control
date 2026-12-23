@@ -82,9 +82,6 @@
   <data name="Property_ThemeOptions_FontFamily" xml:space="preserve">
     <value>字型</value>
   </data>
-  <data name="Property_ThemeOptions_IconFontFamily" xml:space="preserve">
-    <value>圖示字型</value>
-  </data>
   <data name="Property_ThemeOptions_IsDark" xml:space="preserve">
     <value>切換明暗主題</value>
   </data>

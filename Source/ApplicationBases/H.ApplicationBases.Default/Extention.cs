@@ -28,6 +28,7 @@ namespace System
             services.AddDefaultThemeServices(opt.GetConfigOptions<IDefaultThemeOptions>());
             services.AddLog4net();
             services.AddAppLog();
+           
         }
 
         public static void UseApplicationOptions(this IApplicationBuilder app, Action<IDefaultApplicationOptions> options = null)

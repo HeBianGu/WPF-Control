@@ -1,0 +1,101 @@
+﻿分类,码位,常量名,中文名称,图形建议,迁移对照
+一、2D 几何 / ROI,E000,Point,点,实心小圆点 + 十字定位线,ShapeFontIcons.Point
+一、2D 几何 / ROI,E001,MultiPoint,多点,3 个以上离散点，虚线相连,ShapeFontIcons.Points
+一、2D 几何 / ROI,E002,Line,直线,斜向线段 + 两端控制点,ShapeFontIcons.Line
+一、2D 几何 / ROI,E003,PolyLine,折线,三段折线 + 顶点小方块,ShapeFontIcons.PolyLine
+一、2D 几何 / ROI,E004,Polygon,多边形,闭合五边形 + 顶点控制点,ShapeFontIcons.Polygon
+一、2D 几何 / ROI,E005,Rectangle,矩形,矩形轮廓 + 四角控制点,ShapeFontIcons.Rect
+一、2D 几何 / ROI,E006,RotatedRectangle,旋转矩形,倾斜矩形 + 旋转手柄,ShapeFontIcons.RotateRect
+一、2D 几何 / ROI,E007,RoundedRectangle,圆角矩形,圆角矩形轮廓,—
+一、2D 几何 / ROI,E008,Square,正方形,等边正方形 + 中心十字,—
+一、2D 几何 / ROI,E009,Circle,圆,圆形轮廓 + 圆心与半径点,ShapeFontIcons.Circle
+一、2D 几何 / ROI,E00A,Ring,圆环,同心双圆，内外半径可辨,—
+一、2D 几何 / ROI,E00B,Arc,圆弧,约 120° 圆弧 + 两端点,ShapeFontIcons.Arc
+一、2D 几何 / ROI,E00C,Ellipse,椭圆,横长椭圆 + 长短轴虚线,ShapeFontIcons.Ellipse
+一、2D 几何 / ROI,E00D,Sector,扇形,圆心引出两条半径 + 弧边,—
+一、2D 几何 / ROI,E00E,AnnularSector,环形扇区,内外双弧 + 两条径向边,AnnularSectorShape
+一、2D 几何 / ROI,E00F,Runway,跑道形,两端半圆的长条闭合轮廓,GeometryFactory.Runway
+一、2D 几何 / ROI,E010,Crosshair,十字准星,长十字 + 中心小圆,—
+一、2D 几何 / ROI,E011,Origin,坐标原点,X/Y 箭头轴 + 原点圆,—
+一、2D 几何 / ROI,E012,Axis,坐标轴,带刻度的双向坐标轴,—
+一、2D 几何 / ROI,E013,RectangleROI,矩形 ROI,虚线矩形 + 四角拉手,ROIRectStateStyleSetting
+一、2D 几何 / ROI,E014,CircleROI,圆形 ROI,虚线圆 + 圆心十字,ICircleROIShape
+一、2D 几何 / ROI,E015,RingROI,圆环 ROI,虚线双圆 + 内外调节点,IRingROIShape
+一、2D 几何 / ROI,E016,PolygonROI,多边形 ROI,虚线多边形 + 顶点拉手,IExclusionPolygonShape
+一、2D 几何 / ROI,E017,ExclusionROI,排除区域,斜线填充区域 + 禁行斜杠,IExclusionPolygonShape
+一、2D 几何 / ROI,E018,CaliperRegion,卡尺区域,平行双线 + 垂直测量箭头,CaliperCircleShapeStyleSetting
+一、2D 几何 / ROI,E019,CalibrationBoard,标定板,棋盘格矩形 + 角点标记,—
+一、2D 几何 / ROI,E01A,Grid,网格,3×3 等分方格,—
+一、2D 几何 / ROI,E01B,BoundingBox,外接包围盒,点划线矩形 + 四角括号,IBoundingBoxShape
+二、绘图与编辑工具,E100,Select,选择,箭头指针 + 虚线选框,—
+二、绘图与编辑工具,E101,Move,移动,四向箭头十字,ShapeFontIcons.SIPMove
+二、绘图与编辑工具,E102,Rotate,旋转,环形箭头 + 中心点,ShapeFontIcons.Rotate
+二、绘图与编辑工具,E103,Scale,缩放,对角双箭头 + 角点方框,—
+二、绘图与编辑工具,E104,Pan,平移/抓手,张开手掌,ShapeFontIcons.Hand
+二、绘图与编辑工具,E105,Draw,自由绘制,铅笔沿曲线书写,ShapeFontIcons.Draw
+二、绘图与编辑工具,E106,Pen,画笔/像素笔刷,笔尖 + 短笔触,ShapeFontIcons.CalligraphyPen
+二、绘图与编辑工具,E107,Eraser,橡皮擦,倾斜橡皮块 + 擦除痕迹,ShapeFontIcons.Erase
+二、绘图与编辑工具,E108,Eyedropper,吸管/取色,滴管 + 下方色滴,ShapeFontIcons.Eyedropper
+二、绘图与编辑工具,E109,PickPixel,拾取像素,取色十字 + 像素方格,PickPixelShapeStyleSetting
+二、绘图与编辑工具,E10A,Ruler,标尺,带刻度直尺斜放,ShapeFontIcons.Ruler
+二、绘图与编辑工具,E10B,CaliperLine,线卡尺,两条平行测量线 + 双向箭头,RulerLineShapeStyleSetting
+二、绘图与编辑工具,E10C,CaliperCircle,圆卡尺,同心圆 + 径向测量箭头,CaliperCircleShapeStyleSetting
+二、绘图与编辑工具,E10D,AngleMeasure,角度测量,两条射线 + 角度弧线,AngleShape
+二、绘图与编辑工具,E10E,Crop,裁剪,裁切角框 + 虚线边缘,ShapeFontIcons.Crop
+二、绘图与编辑工具,E10F,ZoomIn,放大,放大镜 + 加号,—
+二、绘图与编辑工具,E110,ZoomOut,缩小,放大镜 + 减号,—
+二、绘图与编辑工具,E111,FitToView,适应窗口,四角向内的箭头 + 画框,—
+二、绘图与编辑工具,E112,Snap,吸附,磁铁 + 网格交点,—
+二、绘图与编辑工具,E113,Undo,撤销,向左回弯箭头,—
+二、绘图与编辑工具,E114,Redo,重做,向右回弯箭头,—
+二、绘图与编辑工具,E115,TextAnnotation,文字标注,大写 T + 文本光标,—
+二、绘图与编辑工具,E116,ArrowAnnotation,箭头标注,带实心箭头的指引线,ShapeFontIcons.Arrow
+二、绘图与编辑工具,E117,Layer,图层,两张错叠的平行四边形,—
+三、视觉算子 / 流程节点,E200,ImageSource,图像输入,图像框 + 向内箭头,ShapeFontIcons.Image
+三、视觉算子 / 流程节点,E201,ImageOutput,图像输出,图像框 + 向外箭头,—
+三、视觉算子 / 流程节点,E202,CameraAcquire,相机采集,相机机身 + 快门/入射光,—
+三、视觉算子 / 流程节点,E203,Trigger,触发,闪电符号 + 信号脉冲,—
+三、视觉算子 / 流程节点,E204,LightControl,光源控制,条形光源 + 亮度射线,—
+三、视觉算子 / 流程节点,E205,Calibration,标定,棋盘格 + 标定十字,—
+三、视觉算子 / 流程节点,E206,ImagePreprocess,图像预处理,图像框 + 齿轮/调节滑块,—
+三、视觉算子 / 流程节点,E207,Filter,滤波,像素网格 + 卷积核高亮,—
+三、视觉算子 / 流程节点,E208,Threshold,阈值二值化,直方图 + 分割竖线,—
+三、视觉算子 / 流程节点,E209,Morphology,形态学,膨胀/腐蚀对比方块,—
+三、视觉算子 / 流程节点,E20A,EdgeDetect,边缘检测,物体轮廓 + 高亮边缘线,—
+三、视觉算子 / 流程节点,E20B,TemplateMatch,模板匹配,模板小框 + 大图定位框,MyShapeTemplateMatch
+三、视觉算子 / 流程节点,E20C,FeatureMatch,特征匹配,多个特征点 + 连线对应,—
+三、视觉算子 / 流程节点,E20D,Locate,定位,目标框 + 中心十字准星,—
+三、视觉算子 / 流程节点,E20E,FindLine,查找直线,直线 + 两侧搜索带,—
+三、视觉算子 / 流程节点,E20F,FindCircle,查找圆,圆 + 搜索环带,—
+三、视觉算子 / 流程节点,E210,FindArc,查找圆弧,圆弧 + 半径标注,—
+三、视觉算子 / 流程节点,E211,Measure,测量,双箭头尺寸线 + 数值刻度,—
+三、视觉算子 / 流程节点,E212,BlobAnalysis,Blob 分析,连通区域轮廓 + 质心点,—
+三、视觉算子 / 流程节点,E213,OCR,字符识别,字符框 + 识别光标/ABC,—
+三、视觉算子 / 流程节点,E214,Barcode,条码识别,竖向条纹码 + 扫描线,—
+三、视觉算子 / 流程节点,E215,QRCode,二维码识别,方形二维码定位角 + 扫描线,—
+三、视觉算子 / 流程节点,E216,ColorDetect,颜色检测,色块 + 吸管/色环,—
+三、视觉算子 / 流程节点,E217,DefectDetect,缺陷检测,工件轮廓 + 红色缺陷标记,—
+三、视觉算子 / 流程节点,E218,DeepLearning,深度学习,神经网络节点连线,—
+三、视觉算子 / 流程节点,E219,LogicBranch,逻辑分支,菱形判断 + 是/否两路,—
+三、视觉算子 / 流程节点,E21A,Loop,循环,环形箭头 + 次数标记,—
+三、视觉算子 / 流程节点,E21B,ResultOutput,结果输出,文档/结果卡 + 向外箭头,—
+四、运行与硬件,E300,Run,运行,实心右三角,—
+四、运行与硬件,E301,Step,单步,右三角 + 竖线,—
+四、运行与硬件,E302,Stop,停止,实心正方形,—
+四、运行与硬件,E303,Pause,暂停,双竖条,—
+四、运行与硬件,E304,Reset,复位,回环箭头 + 原点,—
+四、运行与硬件,E305,ResultOK,结果 OK,圆形对勾,—
+四、运行与硬件,E306,ResultNG,结果 NG,圆形叉号,—
+四、运行与硬件,E307,Confidence,置信度,仪表盘 + 百分比刻度,—
+四、运行与硬件,E308,ElapsedTime,耗时统计,秒表 + 计时指针,—
+四、运行与硬件,E309,Statistics,统计,柱状图 + 坐标轴,—
+四、运行与硬件,E30A,Log,日志,列表文档 + 时间行,—
+四、运行与硬件,E30B,Alarm,报警,警示三角 + 感叹号,—
+四、运行与硬件,E30C,SolutionSave,方案保存,软盘/方案卡 + 向下箭头,—
+四、运行与硬件,E30D,SolutionLoad,方案加载,文件夹 + 向上箭头,—
+四、运行与硬件,E30E,Parameter,参数,调节滑块 + 齿轮,—
+四、运行与硬件,E30F,Camera,相机,工业相机机身 + 镜头,—
+四、运行与硬件,E310,Lens,镜头,多层镜片剖面 + 光线,—
+四、运行与硬件,E311,IOTrigger,IO/触发器,接线端子 + 脉冲波形,—
+四、运行与硬件,E312,PLC,PLC 通信,控制器模块 + 总线接口,—
+四、运行与硬件,E313,MotionAxis,运动轴/机械手,导轨滑块 + 运动箭头,—

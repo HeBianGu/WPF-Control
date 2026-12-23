@@ -39,6 +39,7 @@ namespace System
             //services.AddLoadThemeOptionsService(opt.GetConfigOptions<Action<IThemeOptions>>());
             services.AddTheme(opt.GetConfigOptions<IThemeOptions>());
             services.AddColorThemeViewPresenter(opt.GetConfigOptions<IColorThemeOptions>());
+            services.AddThemeSegoeFluentIconFont();
         }
 
         public static void UseDefaultThemeOptions(this IApplicationBuilder app, Action<IDefaultThemeOptions> option = null)
@@ -46,8 +47,10 @@ namespace System
             DefaultThemeOptions opt = new DefaultThemeOptions();
             option?.Invoke(opt);
             app.UseDefaultColorResources(opt.GetConfigOptions<IColorThemeOptions>());
-            app.UseDefaultIconFontFamilys(opt.GetConfigOptions<IIconFontFamilysOptions>());
             app.UseThemeOptions(opt.GetConfigOptions<IThemeOptions>());
+            app.UseThemeIconFont();
+
+
         }
 
         public static void UseDefaultColorResources(this IApplicationBuilder app, Action<IColorThemeOptions> option = null)
@@ -268,14 +271,6 @@ namespace System
                 x.ColorResources.Add(new NeonPastelLightColorResource());
                 x.ColorResources.Add(new QuantumLabLightColorResource());
                 x.ColorResources.Add(new HoloMintLightColorResource());
-                option?.Invoke(x);
-            });
-        }
-
-        public static void UseDefaultIconFontFamilys(this IApplicationBuilder app, Action<IIconFontFamilysOptions> option = null)
-        {
-            app.UseThemeOptions(x =>
-            {
                 option?.Invoke(x);
             });
         }

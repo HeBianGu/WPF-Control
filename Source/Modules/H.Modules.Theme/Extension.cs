@@ -6,6 +6,7 @@
 // bilibili: https://space.bilibili.com/370266611 
 // Licensed under the MIT License (the "License")
 
+using H.Extensions.FontIcon;
 using H.Modules.Theme;
 using H.Services.Common.Theme;
 using H.Services.Setting;
@@ -45,11 +46,34 @@ namespace System
                 services.Configure(new Action<ThemeOptions>(setupAction));
             return services;
         }
+
+        public static IServiceCollection AddThemeSegoeFluentIconFont(this IServiceCollection services, Action<IColorThemeOptions> setupAction = null)
+        {
+            return services.AddSegoeFluentIconFont();
+        }
+
+
         public static IApplicationBuilder UseThemeOptions(this IApplicationBuilder builder, Action<IThemeOptions> option = null)
         {
             IocSetting.Instance.Add(ThemeOptions.Instance);
             option?.Invoke(ThemeOptions.Instance);
             return builder;
+        }
+
+        /// <summary>
+        /// 从依赖注入容器获取各层注册的 IIconFontSource，组装 FontFamily 回退链并写入 SystemKeys.FontFamilyIcon。
+        /// 替代主题设置中的 IconFontFamily 手动选择。
+        /// </summary>
+        public static void UseThemeIconFont(this IApplicationBuilder app)
+        {
+            var sources = H.Iocable.Ioc.Services.GetServices<IIconFontSource>();
+            IconFontFallbackFactory.Apply(sources, H.Themes.SystemKeys.FontFamilyIcon);
+        }
+
+        /// <summary>UseThemeIconFont 的别名，兼容既有调用。</summary>
+        public static void UseIconFontFallback(this IApplicationBuilder app)
+        {
+            app.UseThemeIconFont();
         }
 
         //public static IServiceCollection AddSwitchThemeViewPresenter(this IServiceCollection services, Action<ISwitchThemeOptions> setupAction = null)

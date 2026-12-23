@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -140,9 +140,6 @@
   </data>
   <data name="Property_ThemeOptions_FontFamily" xml:space="preserve">
     <value>字体</value>
-  </data>
-  <data name="Property_ThemeOptions_IconFontFamily" xml:space="preserve">
-    <value>图标字体</value>
   </data>
   <data name="Property_ThemeOptions_IsDark" xml:space="preserve">
     <value>切换明暗主题</value>

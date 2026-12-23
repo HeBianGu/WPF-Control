@@ -82,10 +82,6 @@
   <data name="Property_ThemeOptions_FontFamily" xml:space="preserve">
     <value>Písmo</value>
   </data>
-  <data name="Property_ThemeOptions_IconFontFamily" xml:space="preserve">
-    <value>Písmo ikon
-</value>
-  </data>
   <data name="Property_ThemeOptions_IsDark" xml:space="preserve">
     <value>Přepnout světlý/tmavý motiv</value>
   </data>

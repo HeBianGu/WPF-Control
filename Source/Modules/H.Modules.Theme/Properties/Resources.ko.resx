@@ -82,9 +82,6 @@
   <data name="Property_ThemeOptions_FontFamily" xml:space="preserve">
     <value>글꼴</value>
   </data>
-  <data name="Property_ThemeOptions_IconFontFamily" xml:space="preserve">
-    <value>아이콘 글꼴</value>
-  </data>
   <data name="Property_ThemeOptions_IsDark" xml:space="preserve">
     <value>라이트/다크 테마 전환</value>
   </data>

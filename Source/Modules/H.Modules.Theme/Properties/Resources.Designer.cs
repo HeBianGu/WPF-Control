@@ -105,14 +105,6 @@ namespace H.Modules.Theme.Properties {
             }
         }
         
-        /// <summary>
-        ///   Looks up a localized string similar to 图标字体.
-        /// </summary>
-        public static string Property_ThemeOptions_IconFontFamily {
-            get {
-                return ResourceManager.GetString("Property_ThemeOptions_IconFontFamily", resourceCulture);
-            }
-        }
         
         /// <summary>
         ///   Looks up a localized string similar to 切换明暗主题.

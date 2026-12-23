@@ -82,9 +82,6 @@
   <data name="Property_ThemeOptions_FontFamily" xml:space="preserve">
     <value>Fuente</value>
   </data>
-  <data name="Property_ThemeOptions_IconFontFamily" xml:space="preserve">
-    <value>fuente de iconos</value>
-  </data>
   <data name="Property_ThemeOptions_IsDark" xml:space="preserve">
     <value>Cambiar entre tema claro y oscuro</value>
   </data>

@@ -83,9 +83,6 @@
   <data name="Property_ThemeOptions_FontFamily" xml:space="preserve">
     <value>Font</value>
   </data>
-  <data name="Property_ThemeOptions_IconFontFamily" xml:space="preserve">
-    <value>Font pictogramă</value>
-  </data>
   <data name="Property_ThemeOptions_IsDark" xml:space="preserve">
     <value>Comută între tema luminoasă și întunecată</value>
   </data>

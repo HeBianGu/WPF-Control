@@ -33,7 +33,7 @@ using H.Extensions.FontIcon;
 
 namespace H.Modules.Theme;
 [Display(Name = "主题设置", GroupName = SettingGroupNames.GroupStyle, Description = "主题设置设置的信息")]
-public class ThemeOptions : IocOptionInstance<ThemeOptions>, ILoginedSplashLoadable, IThemeOptions, IIconFontFamilysOptions, IColorThemeOptions
+public class ThemeOptions : IocOptionInstance<ThemeOptions>, ILoginedSplashLoadable, IThemeOptions, IColorThemeOptions
 {
     public ThemeOptions()
     {
@@ -50,13 +50,6 @@ public class ThemeOptions : IocOptionInstance<ThemeOptions>, ILoginedSplashLoada
         this.BackgroundResources.Add(new DrawingBrushResource());
         this.BackgroundResources.Add(new ImageBrushResource());
 
-        List<FontFamily> iconFontFamilys = new List<FontFamily>();
-        iconFontFamilys.Add(H.Extensions.FontIcon.IconFontFamilys.ResourceSegoeFluentIcons);
-        iconFontFamilys.Add(H.Extensions.FontIcon.IconFontFamilys.ResourceSegoeMDL2Asset);
-        iconFontFamilys.Add(H.Extensions.FontIcon.IconFontFamilys.SystemSegoeMDL2Asset);
-        iconFontFamilys.Add(H.Extensions.FontIcon.IconFontFamilys.SystemSegoeFluentIcons);
-        this.IconFontFamilys = iconFontFamilys;
-        this.IconFontFamily = this.IconFontFamilys.FirstOrDefault();
     }
 
     public override void LoadDefault()
@@ -149,35 +142,10 @@ public class ThemeOptions : IocOptionInstance<ThemeOptions>, ILoginedSplashLoada
         }
     }
 
-    private FontFamily _iconFontFamily;
-    [JsonIgnore]
-    [XmlIgnore]
-    [GetPropertyNameSource(nameof(IconFontFamilys))]
-    [PropertyItem(typeof(ComboBoxPropertyItem))]
-    [Display(Name = "图标字体")]
-    [TypeConverter(typeof(FontFamilyConverter))]
-    public FontFamily IconFontFamily
-    {
-        get { return _iconFontFamily; }
-        set
-        {
-            _iconFontFamily = value;
-            RaisePropertyChanged();
-        }
-    }
-
     [JsonIgnore]
     [XmlIgnore]
     [Browsable(false)]
     public IReadOnlyList<FontFamily> FontFamilys { get; } = new List<FontFamily>();
-
-    [JsonIgnore]
-    [XmlIgnore]
-    [Browsable(false)]
-    public IReadOnlyList<FontFamily> IconFontFamilys { get; } = new List<FontFamily>();
-
-    [Browsable(false)]
-    public int IconFontFamilySelectedIndex { get; set; }
     [JsonIgnore]
     [XmlIgnore]
     public RelayCommand RefreshThemeCommand => new RelayCommand(x =>
@@ -252,17 +220,10 @@ public class ThemeOptions : IocOptionInstance<ThemeOptions>, ILoginedSplashLoada
         this.ChangeFontFamily();
     }
 
-    public void OnIconFontFamilyValueChanged(PropertyInfo property, FontFamily o, FontFamily n)
-    {
-        //Application.Current.Resources[SystemKeys.FontFamilyIcon] = n;
-        this.ChangeIconFontFamily();
-    }
-
     public override bool Save(out string message)
     {
         this.ColorResourceSelectedIndex = this.ColorResources.IndexOf(this.ColorResource);
         this.BackgroundResourceSelectedIndex = this.BackgroundResources.IndexOf(this.BackgroundResource);
-        this.IconFontFamilySelectedIndex = this.IconFontFamilys.ToList().IndexOf(this.IconFontFamily);
         return base.Save(out message);
     }
 
@@ -289,10 +250,6 @@ public class ThemeOptions : IocOptionInstance<ThemeOptions>, ILoginedSplashLoada
         this.BackgroundResource = this.BackgroundResources[this.BackgroundResourceSelectedIndex];
         this.RefreshTheme(false);
 
-        if (this.IconFontFamilySelectedIndex < 0 || this.IconFontFamilySelectedIndex >= this.IconFontFamilys.Count)
-            this.IconFontFamilySelectedIndex = 0;
-        this.IconFontFamily = this.IconFontFamilys[this.IconFontFamilySelectedIndex];
-
         return r;
     }
 
@@ -305,7 +262,6 @@ public class ThemeOptions : IocOptionInstance<ThemeOptions>, ILoginedSplashLoada
             this.Layout.ChangeLayoutThemeType();
             this.ChangeColorTheme();
             this.ChangeFontFamily();
-            this.ChangeIconFontFamily();
             this.ChangeBackgroundTheme();
             this.RefreshBrushResourceDictionary();
             if (this.ColorResource != null)
@@ -350,11 +306,6 @@ public class ThemeOptions : IocOptionInstance<ThemeOptions>, ILoginedSplashLoada
     private void ChangeFontFamily()
     {
         Application.Current.Resources[SystemKeys.FontFamily] = this.FontFamily;
-    }
-
-    private void ChangeIconFontFamily()
-    {
-        Application.Current.Resources[SystemKeys.FontFamilyIcon] = this.IconFontFamily;
     }
 
     protected override string GetDefaultFolder()

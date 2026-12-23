@@ -24,9 +24,5 @@ namespace H.ApplicationBases.Themes
             this.ConfigOptions(action);
         }
 
-        public void UseIconFontFamilysOptions(Action<IIconFontFamilysOptions> action)
-        {
-            this.ConfigOptions(action);
-        }
     }
 }

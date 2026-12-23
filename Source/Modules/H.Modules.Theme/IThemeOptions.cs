@@ -12,7 +12,7 @@ using H.Themes.Layouts;
 using System.Windows.Media;
 
 namespace H.Modules.Theme;
-public interface IThemeOptions : IIconFontFamilysOptions, IColorThemeOptions
+public interface IThemeOptions : IColorThemeOptions
 {
     IBackgroundResource BackgroundResource { get; set; }
     List<IBackgroundResource> BackgroundResources { get; }

@@ -12,8 +12,10 @@ namespace H.Extensions.FontIcon;
 
 public class GetIconSegoesExtension : MarkupExtension
 {
-    public int From { get; set; } = 0xE700;
-    public int To { get; set; } = 0xE900;
+    /// <summary>起始码位（默认覆盖字体全部图标范围）。</summary>
+    public int From { get; set; } = 0xE000;
+    /// <summary>结束码位（默认覆盖字体全部图标范围）。</summary>
+    public int To { get; set; } = 0xF8CC;
     public override object ProvideValue(IServiceProvider serviceProvider)
     {
         var ds = IconSegoeProvider.GetIconSegoes(this.From, this.To);

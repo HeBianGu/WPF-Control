@@ -472,8 +472,8 @@ XAML 示例：
 ```csharp
 public class GetIconSegoesExtension : MarkupExtension
 {
-    public int From { get; set; } = 0xE700;
-    public int To { get; set; } = 0xE900;
+    public int From { get; set; } = 0xE000;
+    public int To { get; set; } = 0xF8CC;
 
     public override object ProvideValue(IServiceProvider serviceProvider)
     {
@@ -482,6 +482,8 @@ public class GetIconSegoesExtension : MarkupExtension
     }
 }
 ```
+
+`IconSegoeProvider.GetIconSegoes()` 默认基于 `FontIcons.CodePoints`，只枚举字体中实际存在的 2033 个图标码位，不会输出空白码位。完整码位、常量名与官方名称对照见 `SegoeFluentIcons-完整图标清单.md` / `.csv`。
 
 XAML 示例：
 
@@ -765,3 +767,134 @@ VerticalContentAlignment="Center"
 
 - Unicode Private Use Area 说明  
   `https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font#how-do-i-get-this-font`
+
+---
+---
+
+## 22. 图标字体分层与拆分
+
+图标字体按职责拆成三份，由依赖注入提供字体 URI 并组装成回退链，主题设置中不再提供图标字体下拉选择：
+
+| 字体 | 承载程序集 | 码位段 | 数量 | 常量类 |
+|---|---|---|---|---|
+| `GeometryIcons.ttf` | `H.Controls.ShapeBox` | `U+E000–U+E01B`、`U+E100–U+E117` | 52 | `H.Controls.ShapeBox.Base.ShapeIcons` |
+| `VisionIcons.ttf` | `H.VisionDiagram.Vision` | `U+E200–U+E21B`、`U+E300–U+E313` | 48 | `H.VisionDiagram.Vision.VisionIcons` |
+| `Segoe Fluent Icons.ttf` | `H.Extensions.FontIcon` | `U+E700–U+F8CC`（官方命名） | 1574 | `H.Extensions.FontIcon.FontIcons` |
+
+- `FontIcons.cs`：微软官方 1.56 全量常量（含旧版保留字形与兼容别名），配合 `IconFontFamilys.ResourceSegoeFluentIcons` 显示。
+- `ShapeIcons.cs` 与 `GeometryIcons.ttf` 均在 `H.Controls.ShapeBox`：通用 2D 几何 / ROI（28）与绘图编辑工具（24），设计期可通过 `ShapeIcons.ResourceGeometryIcons` 固定使用该字体。
+- `VisionIcons.cs`：视觉算子 / 流程节点（28）与运行硬件状态（20），字体资源与常量类均在 `H.VisionDiagram.Vision`。
+- `H.Controls.ShapeBox.Base.ShapeFontIcons` 保留为兼容类：12 个同名符号已转发到 `ShapeIcons`，其余仍借用 Segoe 码位；新代码请直接使用 `ShapeIcons` / `VisionIcons` / `FontIcons`。
+
+两份自有字体均为原创绘制（MIT 许可、`fsType=0`），码位互不重叠；v1.10 起按 Segoe Fluent Icons 1.56 的度量对齐：`unitsPerEm=2048`、`ascent=2048 / descent=0`、图标视觉框约 `1792×1792`（占 em 的 87.5%，常见区间 `128–1920`）、笔画约 128 字体单位、圆头圆角，与 Segoe 混排时无需再单独放大字号：
+
+```xaml
+<!-- 局部固定使用某一字体（设计期或特殊场景） -->
+<FontIconTextBlock FontFamily="{x:Static sb:ShapeIcons.ResourceGeometryIcons}"
+                   Text="{x:Static sb:ShapeIcons.Circle}" />
+```
+
+```csharp
+// 通用 2D 几何 / 绘图（H.Controls.ShapeBox.Base）
+public const string Circle = "\ue009";            // ShapeIcons
+public const string RectangleROI = "\ue013";      // ShapeIcons
+// 机器视觉业务（H.VisionDiagram.Vision）
+public const string TemplateMatch = "\ue20b";     // VisionIcons
+public const string ResultOK = "\ue305";          // VisionIcons
+```
+
+预览见 `GeometryIcons-图标预览.html`、`VisionIcons-图标预览.html`，完整草案见 `VMVisionIcons-草案清单.md` / `.csv`。
+
+## 23. 依赖注入方式与自动回退
+
+运行时全局图标字体由 `IIconFontSource` 契约驱动（`H.Extensions.FontIcon/IconFontSource.cs`）。契约只要求提供一个字体资源的绝对 pack URI（含 `#字体家族名`）：
+
+```csharp
+public interface IIconFontSource
+{
+    Uri Uri { get; }
+}
+```
+
+`IconFontSource` 是其最简实现，注册时直接传入 URI 字符串或 `Uri`；工厂 `IconFontFallbackFactory.Create` 将全部来源按注册顺序拼接为逗号分隔的 `FontFamily` 回退链，并保证 `Segoe Fluent Icons` 始终排在末尾（避免其 `U+E001–U+E6FF` 旧版保留字形覆盖自有图标）：
+
+```csharp
+var chain = string.Join(", ", sources.Select(x => x.Uri.OriginalString));
+return new FontFamily(new Uri("pack://application:,,,/"), chain);
+```
+
+### 23.1 各层注册
+
+```csharp
+// H.Extensions.FontIcon（由 AddDefaultThemeServices / AddThemeSegoeFluentIconFont 自动注册，兜底）
+services.AddSegoeFluentIconFont();
+//   Uri: pack://application:,,,/H.Extensions.FontIcon;component/Assets/Segoe Fluent Icons.ttf#Segoe Fluent Icons
+
+// H.Controls.ShapeBox
+services.AddGeometryIconFont();
+//   Uri: pack://application:,,,/H.Controls.ShapeBox;component/Assets/GeometryIcons.ttf#GeometryIcons
+
+// H.VisionDiagram.Vision
+services.AddVisionIconFont();
+//   Uri: pack://application:,,,/H.VisionDiagram.Vision;component/Assets/VisionIcons.ttf#VisionIcons
+```
+
+`AddApplicationServices()` 内部已通过 `AddDefaultThemeServices() → AddThemeSegoeFluentIconFont()` 注册 Segoe 兜底字体，应用一般无需重复调用 `AddSegoeFluentIconFont()`。
+
+### 23.2 主 APP 注入
+
+真正的机器视觉主 APP 在 `Apps/H.App.VisionMaster.UI/AppUIBase.cs`：
+
+```csharp
+protected override void ConfigureServices(IServiceCollection services)
+{
+    base.ConfigureServices(services);
+    services.AddApplicationServices();   // 已注册 Segoe Fluent Icons
+    services.AddGeometryIconFont();      // H.Controls.ShapeBox
+    services.AddVisionIconFont();        // H.VisionDiagram.Vision
+}
+
+protected override void Configure(IApplicationBuilder app)
+{
+    base.Configure(app);
+    // UseApplicationOptions() 内部经 UseDefaultThemeOptions() 调用 UseThemeIconFont()
+    app.UseApplicationOptions();
+}
+```
+
+`UseThemeIconFont()`（`H.Modules.Theme.Extension`，别名 `UseIconFontFallback()`）从 `Ioc.Services` 取出全部 `IIconFontSource`，调用 `IconFontFallbackFactory.Apply` 生成 `FontFamily` 回退链并写入 `Application.Current.Resources[SystemKeys.FontFamilyIcon]`。所有使用 `DynamicResource SystemKeys.FontFamilyIcon` 的控件自动生效，无需在 XAML 中指定 FontFamily：
+
+```xaml
+<FontIconTextBlock Text="{x:Static sb:ShapeIcons.Circle}" />
+<FontIconButton Content="{x:Static v:VisionIcons.TemplateMatch}" />
+<FontIconButton Content="{x:Static h:FontIcons.Save}" />
+```
+
+### 23.3 组装规则与约束
+
+1. **必须使用绝对 pack URI 并带 `#字体家族名`**：WPF 的 `FontFamily(string)` 无法直接解析逗号分隔的绝对 pack URI，因此工厂以 `pack://application:,,,/` 为基 URI 调用 `FontFamily(Uri, string)`；传入相对 URI 或遗漏 `#FamilyName` 会导致静默回退到系统字体。
+2. **兜底顺序**：`Segoe Fluent Icons` 始终排在回退链末尾；自有字体之间按 DI 注册顺序排列且码位互不重叠。`IconFontFallbackFactory.SegoeFluentIconsUri` 是判定兜底字体的唯一依据，各层注册时应复用该常量。
+3. **字体资源 Build Action 必须为 `Resource`**：`GeometryIcons.ttf` 在 `H.Controls.ShapeBox`、`VisionIcons.ttf` 在 `H.VisionDiagram.Vision`、`Segoe Fluent Icons.ttf` 在 `H.Extensions.FontIcon` 的 csproj 中分别以 `<Resource Include="Assets\...ttf" />` 声明；pack URI 中的程序集名必须与实际程序集名完全一致。
+4. **时序**：`ApplicationBase` 构造函数中已完成 `ConfigureServices → Ioc.Build`，早于 `OnStartup → Configure → App.xaml 资源加载`，因此 DI 注入在 `UseThemeIconFont()` 执行时已就绪。
+5. **设计器**：XAML 设计器不执行 Startup，IoC 注入的字体在设计时不可见；如需设计时预览，可临时使用 `ShapeIcons.ResourceGeometryIcons` / `IconFontFamilys.ResourceSegoeFluentIcons` 静态属性。
+6. **容错建议**：可在启动时用 `GlyphTypeface.CharacterToGlyphMap` 校验每个注入字体的特征码位（如 `E000`、`E200`、`E700`），避免 URI 写错后静默失效。
+
+### 23.4 已移除的配置
+
+`ThemeOptions` 中的 `IconFontFamily` / `IconFontFamilys` / `IconFontFamilySelectedIndex`、`IIconFontFamilysOptions`、`UseIconFontFamilysOptions`、`UseDefaultIconFontFamilys` 及 19 个多语言资源键已移除；`ThemeOptions.RefreshTheme` 也不再改写 `SystemKeys.FontFamilyIcon`。
+
+### 23.5 与 Segoe Fluent Icons 风格/尺寸一致性
+
+`GeometryIcons.ttf` 与 `VisionIcons.ttf` v1.10 已按 Segoe Fluent Icons 的实际字形度量校准：
+
+| 项目 | Segoe Fluent Icons 1.56 | GeometryIcons / VisionIcons v1.10 |
+|---|---|---|
+| `unitsPerEm` | 2048 | 2048 |
+| `hhea` ascent / descent | 2048 / 0 | 2048 / 0 |
+| `OS/2` WinAscent / WinDescent | 2048 / 0 | 2048 / 0 |
+| 图标视觉框（中位数） | 1920 × 1792 | 1766 × 1710 / 1766 × 1624 |
+| 典型边距 | 128 左右 | 约 128–192 |
+| 笔画粗细 | 约 128 单位 | 约 128 单位 |
+| 风格 | 单色线性、圆头圆角 | 单色线性、圆头圆角 |
+
+因此三款字体在同一 `FontSize` 下基线、行高与视觉大小一致，可放心混排，无需为 VisionIcons 单独设置字号系数。

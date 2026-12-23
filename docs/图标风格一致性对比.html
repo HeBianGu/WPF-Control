@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>图标风格与尺寸一致性对比</title>
+<style>
+@font-face{font-family:'Segoe';src:url('../Source/Extensions/H.Extensions.FontIcon/Assets/Segoe Fluent Icons.ttf') format('truetype');font-weight:normal}
+@font-face{font-family:'GeometryIcons';src:url('../../Controls/H.Controls.ShapeBox/Assets/GeometryIcons.ttf') format('truetype');font-weight:normal}
+@font-face{font-family:'VisionIcons';src:url('../VisonDiagrams/H.VisionDiagram.Vision/Assets/VisionIcons.ttf') format('truetype');font-weight:normal}
+body{font-family:'Segoe UI','Microsoft YaHei',sans-serif;margin:24px;color:#222;background:#fff}
+h1{font-size:22px;margin:0 0 6px}p.desc{color:#666;font-size:13px;margin:0 0 20px}
+h2{font-size:15px;margin:24px 0 10px;border-left:3px solid #0078d4;padding-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.card{border:1px solid #e3e6ea;border-radius:8px;padding:12px 6px;text-align:center;background:#fafbfc}
+.glyph{font-size:32px;line-height:40px;color:#1a1a1a;display:block}
+.code{font-family:Consolas,monospace;font-size:11px;color:#0078d4;margin-top:4px}
+.name{font-size:11px;color:#444;margin-top:2px}
+</style></head><body>
+<h1>图标风格与尺寸一致性对比</h1>
+<p class="desc">三行均使用相同字号 32px 渲染真实 TTF 字形；GeometryIcons / VisionIcons v1.10 已按 Segoe Fluent Icons 1.56 的 87.5% em 视觉框、128 单位笔画与 ascent 2048 / descent 0 度量对齐。</p>
+<h2>Segoe Fluent Icons 1.56（参考基准）</h2><div class='grid'>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE74E;</span><div class='code'>U+E74E</div><div class='name'>Save</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE8C8;</span><div class='code'>U+E8C8</div><div class='name'>Copy</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE721;</span><div class='code'>U+E721</div><div class='name'>Search</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE787;</span><div class='code'>U+E787</div><div class='name'>Calendar</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE8A3;</span><div class='code'>U+E8A3</div><div class='name'>ZoomIn</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE7A8;</span><div class='code'>U+E7A8</div><div class='name'>Crop</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE713;</span><div class='code'>U+E713</div><div class='name'>Settings</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE946;</span><div class='code'>U+E946</div><div class='name'>Info</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE72E;</span><div class='code'>U+E72E</div><div class='name'>Lock</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE711;</span><div class='code'>U+E711</div><div class='name'>Cancel</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE8B7;</span><div class='code'>U+E8B7</div><div class='name'>Folder</div></div>
+<div class='card'><span class='glyph' style="font-family:'Segoe'">&#xE70F;</span><div class='code'>U+E70F</div><div class='name'>Edit</div></div>
+</div>
+<h2>GeometryIcons v1.10（通用 2D 几何 / 绘图）</h2><div class='grid'>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE008;</span><div class='code'>U+E008</div><div class='name'>Square</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE009;</span><div class='code'>U+E009</div><div class='name'>Circle</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE00F;</span><div class='code'>U+E00F</div><div class='name'>Runway</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE015;</span><div class='code'>U+E015</div><div class='name'>CalibrationBoard</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE10E;</span><div class='code'>U+E10E</div><div class='name'>Crop</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE117;</span><div class='code'>U+E117</div><div class='name'>Layer</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE100;</span><div class='code'>U+E100</div><div class='name'>Select</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE10B;</span><div class='code'>U+E10B</div><div class='name'>CaliperLine</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE102;</span><div class='code'>U+E102</div><div class='name'>Rotate</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE111;</span><div class='code'>U+E111</div><div class='name'>FitToView</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE10F;</span><div class='code'>U+E10F</div><div class='name'>ZoomIn</div></div>
+<div class='card'><span class='glyph' style="font-family:'GeometryIcons'">&#xE101;</span><div class='code'>U+E101</div><div class='name'>Move</div></div>
+</div>
+<h2>VisionIcons v1.10（机器视觉算子 / 运行硬件）</h2><div class='grid'>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE200;</span><div class='code'>U+E200</div><div class='name'>ImageSource</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE20B;</span><div class='code'>U+E20B</div><div class='name'>TemplateMatch</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE207;</span><div class='code'>U+E207</div><div class='name'>ImagePreprocess</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE210;</span><div class='code'>U+E210</div><div class='name'>FindArc</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE211;</span><div class='code'>U+E211</div><div class='name'>Measure</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE215;</span><div class='code'>U+E215</div><div class='name'>ResultOutput</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE300;</span><div class='code'>U+E300</div><div class='name'>Run</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE304;</span><div class='code'>U+E304</div><div class='name'>ResultOK</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE30B;</span><div class='code'>U+E30B</div><div class='name'>Alarm</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE313;</span><div class='code'>U+E313</div><div class='name'>MotionAxis</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE30A;</span><div class='code'>U+E30A</div><div class='name'>Log</div></div>
+<div class='card'><span class='glyph' style="font-family:'VisionIcons'">&#xE30F;</span><div class='code'>U+E30F</div><div class='name'>Camera</div></div>
+</div>
+</body></html>
