@@ -99,3 +99,11 @@
 四、运行与硬件,E311,IOTrigger,IO/触发器,接线端子 + 脉冲波形,—
 四、运行与硬件,E312,PLC,PLC 通信,控制器模块 + 总线接口,—
 四、运行与硬件,E313,MotionAxis,运动轴/机械手,导轨滑块 + 运动箭头,—
+二、绘图与编辑工具,E118,Delete,删除,垃圾桶,ShapeBox 工具图标
+二、绘图与编辑工具,E119,Clear,清空,圆圈加叉,ShapeBox 工具图标
+二、绘图与编辑工具,E11A,Edit,编辑,铅笔与基线,ShapeBox 工具图标
+二、绘图与编辑工具,E11B,Visible,显示对象,眼睛,ShapeBox 工具图标
+二、绘图与编辑工具,E11C,ChevronUp,上箭头,向上折线,ShapeBox 工具图标
+二、绘图与编辑工具,E11D,ChevronDown,下箭头,向下折线,ShapeBox 工具图标
+二、绘图与编辑工具,E11E,CaliperArc,圆弧卡尺,双圆弧与径向箭头,ShapeBox 工具图标
+二、绘图与编辑工具,E11F,FullScreen,全屏,四角框与外扩箭头,ShapeBox 工具图标

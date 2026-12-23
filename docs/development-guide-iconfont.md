@@ -777,14 +777,14 @@ VerticalContentAlignment="Center"
 
 | 字体 | 承载程序集 | 码位段 | 数量 | 常量类 |
 |---|---|---|---|---|
-| `GeometryIcons.ttf` | `H.Controls.ShapeBox` | `U+E000–U+E01B`、`U+E100–U+E117` | 52 | `H.Controls.ShapeBox.Base.ShapeIcons` |
+| `GeometryIcons.ttf` | `H.Controls.ShapeBox` | `U+E000–U+E01B`、`U+E100–U+E11F` | 60 | `H.Controls.ShapeBox.Base.ShapeIcons` |
 | `VisionIcons.ttf` | `H.VisionDiagram.Vision` | `U+E200–U+E21B`、`U+E300–U+E313` | 48 | `H.VisionDiagram.Vision.VisionIcons` |
 | `Segoe Fluent Icons.ttf` | `H.Extensions.FontIcon` | `U+E700–U+F8CC`（官方命名） | 1574 | `H.Extensions.FontIcon.FontIcons` |
 
 - `FontIcons.cs`：微软官方 1.56 全量常量（含旧版保留字形与兼容别名），配合 `IconFontFamilys.ResourceSegoeFluentIcons` 显示。
-- `ShapeIcons.cs` 与 `GeometryIcons.ttf` 均在 `H.Controls.ShapeBox`：通用 2D 几何 / ROI（28）与绘图编辑工具（24），设计期可通过 `ShapeIcons.ResourceGeometryIcons` 固定使用该字体。
+- `ShapeIcons.cs` 与 `GeometryIcons.ttf` 均在 `H.Controls.ShapeBox`：通用 2D 几何 / ROI（28）与绘图编辑工具（32，含删除/清空/编辑/显示对象/上下箭头/圆弧卡尺/全屏），设计期可通过 `ShapeIcons.ResourceGeometryIcons` 固定使用该字体。
 - `VisionIcons.cs`：视觉算子 / 流程节点（28）与运行硬件状态（20），字体资源与常量类均在 `H.VisionDiagram.Vision`。
-- `H.Controls.ShapeBox.Base.ShapeFontIcons` 保留为兼容类：12 个同名符号已转发到 `ShapeIcons`，其余仍借用 Segoe 码位；新代码请直接使用 `ShapeIcons` / `VisionIcons` / `FontIcons`。
+- `H.Controls.ShapeBox` 与 `H.Controls.ShapeBox.Presenter` 中所有 `[Icon(...)]` 及下拉箭头统一使用 `ShapeIcons`，`ShapeFontIcons` 已移除；其它业务模块仍可使用 `VisionIcons` / `FontIcons`。
 
 两份自有字体均为原创绘制（MIT 许可、`fsType=0`），码位互不重叠；v1.10 起按 Segoe Fluent Icons 1.56 的度量对齐：`unitsPerEm=2048`、`ascent=2048 / descent=0`、图标视觉框约 `1792×1792`（占 em 的 87.5%，常见区间 `128–1920`）、笔画约 128 字体单位、圆头圆角，与 Segoe 混排时无需再单独放大字号：
 
@@ -898,3 +898,65 @@ protected override void Configure(IApplicationBuilder app)
 | 风格 | 单色线性、圆头圆角 | 单色线性、圆头圆角 |
 
 因此三款字体在同一 `FontSize` 下基线、行高与视觉大小一致，可放心混排，无需为 VisionIcons 单独设置字号系数。
+## 24. Halcon 插件节点图标迁移至 VisionIcons
+
+`VisionMaster/Plugins/Halcons`、`VisionMaster/Halcons`、`VisionMaster/H.VisionMaster.Halcons` 下 21 个项目的 180 处 `[Icon(...)]` 已统一改为 `VisionIcons.*`，不再使用 `FontIcons.*` 或裸 `\x` 码位；缺少 `using H.VisionDiagram.Vision;` 的源文件已补齐。各插件通过 `H.VisionMaster.Halcon` 传递引用 `H.VisionDiagram.Vision`，无需逐个修改 csproj。
+
+语义映射原则：
+
+| 算子类别 | VisionIcons 常量 |
+|---|---|
+| 标定 / 采集 / 输入输出 | `Calibration`、`CameraAcquire`、`ImageSource`、`ImageOutput` |
+| 预处理 / 滤波 / 阈值 / 形态学 / 边缘轮廓 | `ImagePreprocess`、`Filter`、`Threshold`、`Morphology`、`EdgeDetect` |
+| 定位 / 匹配 / 几何查找 / 测量 / Blob | `Locate`、`TemplateMatch`、`FeatureMatch`、`FindLine`、`FindCircle`、`Measure`、`BlobAnalysis` |
+| 识别 / 颜色 / 缺陷 / 深度学习 | `OCR`、`Barcode`、`QRCode`、`DeepLearning`、`ColorDetect`、`DefectDetect` |
+| 统计 / 评估 / 分支 / 模板命令 | `Statistics`、`Confidence`、`LogicBranch`、`Parameter`、`Reset` |
+| 方案示例 | `SolutionLoad` |
+
+8 个 Presenter XAML 中的 `Add` / `Delete` / `Up` / `Down` / `OpenFile` 属通用 UI 命令按钮，继续由 Segoe Fluent Icons 兜底，不纳入视觉算子字体。
+## 25. ROI / 形状绘制 Presenter 图标迁移至 ShapeIcons
+
+`H.VisionDiagram.Vision/Base` 下的 ROI 绘制入口 Presenter 与 ShapeBox.Presenter 属于同一套 2D 绘图工具，其图标已全部改为 `ShapeIcons.*`，清除 `FontIcons.*` 与裸 `\x` 码位；缺少的「圆弧卡尺」「全屏」按 v1.10 度量补为 `U+E11E`、`U+E11F`，`GeometryIcons.ttf` 扩充至 60 个图标。
+
+| Presenter | 原图标 | ShapeIcons 常量 |
+|---|---|---|
+| `AddROICaliperArcPresenter` | `"\xF460"` | `CaliperArc` |
+| `AddROICaliperCirclePresenter` | `"\xF0B4"` | `CaliperCircle` |
+| `AddROICaliperLinePresenter` | `FontIcons.LeftStick` | `CaliperLine` |
+| `AddROICirclePresenter` | `FontIcons.CircleRing` | `CircleROI` |
+| `AddROIFullScreenPresenter` | `FontIcons.FitPage` | `FullScreen` |
+| `AddROIPolygonPresenter` | `FontIcons.AddPolygon` | `PolygonROI` |
+| `AddROIRotatedRectPresenter` | `FontIcons.AddRect` | `RectangleROI` |
+| `AddVisionROIRingPresenter` | `FontIcons.CircleRing` | `RingROI` |
+| `AddVisionROISectorPresenter` | `FontIcons.Radar` | `Sector` |
+| `PolygonExclusionGotoStatePresenter` | `"\xF408"` | `ExclusionROI` |
+
+其余项目管理、相机、通信、报表等 Presenter 中的通用 UI 图标仍由 Segoe Fluent Icons 兜底，不属于 2D 几何/ROI 字体范围。
+## 26. 通用视觉算子 / 分组与 OpenCV 部分图标迁移
+
+按「视觉相关的通用算子与分组」范围，将 `H.VisionDiagram.Vision` 剩余视觉图标、`H.VisionDiagram.OpenCV` 及 18 个 OpenCV 插件/模块共 **224 处** `[Icon(...)]` 迁移至自有字体（`VisionIcons` 217 处、`ShapeIcons` 7 处），涉及 188 个 `.cs` 文件；缺少的 `using H.VisionDiagram.Vision;` / `using H.Controls.ShapeBox.Base;` 已补齐，不再使用的 `using H.Extensions.FontIcon;` 已移除。
+
+分层映射原则：
+
+| 场景 | 目标常量 |
+|---|---|
+| 图像输入 / 输出 / 采集 | `ImageSource`、`ImageOutput`、`CameraAcquire`、`Camera` |
+| 标定 / 畸变校正 / 光源模拟 | `Calibration`、`LightControl` |
+| 预处理 / 滤波 / 阈值 / 形态学 / 边缘 | `ImagePreprocess`、`Filter`、`Threshold`、`Morphology`、`EdgeDetect` |
+| 定位 / 匹配 / 查找 / 测量 / Blob | `Locate`、`TemplateMatch`、`FeatureMatch`、`FindLine`、`FindCircle`、`Measure`、`BlobAnalysis` |
+| 颜色 / 缺陷 / 深度学习 / 二维码 | `ColorDetect`、`DefectDetect`、`DeepLearning`、`QRCode` |
+| 分支 / 循环 / 结果 / 参数与模板命令 | `LogicBranch`、`Loop`、`ResultOutput`、`Parameter`、`Reset`、`Statistics`、`ResultOK` |
+| 2D 绘图 / ROI 与像素拾取 | `ShapeIcons.Crop`、`ShapeIcons.PickPixel`、`ShapeIcons.Clear`、`ShapeIcons.CalibrationBoard` |
+
+WPF-Control 中登录、帮助、项目、设置、消息等纯通用 UI 框架图标仍由 Segoe Fluent Icons 兜底；`Nugets/H.App.VisionMaster.OpenCV4` 为 NuGet 包项目，其 3 处节点图标亦未纳入本次迁移。
+
+## 27. 图标字体 v2.0 风格精修（拉满 / 居中 / 圆润 / 箭头统一）
+
+针对 v1.10 图标相对 Segoe Fluent Icons 偏小、重心偏左、箭头偏小且样式不一致的问题，重建两份字体（GeometryIcons.ttf 60 个、VisionIcons.ttf 48 个，码位与常量名均不变）：
+
+1. **视觉框拉满**：逐图标按墨迹 bbox 等比归一化至 93.3% em（最大边 1911/2048 字体单位，中位 1912），视觉体量与 Segoe Fluent Icons 主流量级一致；保留字形原有宽高比。
+2. **重心严格居中**：逐图标将墨迹中心对齐到 (1024, 1024)；同时修正 `hmtx` 左偏移（LSB = 真实轮廓 `xMin`）。v1.10 中 LSB 恒为 0 而 `xMin≈141`，导致所有字形在 WPF / FreeType 渲染时整体左移约 141 单位。
+3. **笔画与圆润度**：统一圆头（round cap）与圆角连接（round join），矩形/三角形轻度圆角，最终笔画约 128–145 字体单位；度量仍为 `unitsPerEm=2048`、`ascent=2048 / descent=0`，与 Segoe 混排同基线。
+4. **箭头统一**：改为圆角实心等腰箭头（主干止于箭头底边，圆头不会顶出尖端），头部下限放大到 2.4 设计单位；弧线末端箭头按切线方向对齐（Undo / Redo / Rotate / Loop / Reset）；`FullScreen` 使用向外粗圆头 V 形箭头并与四角框分离；`CaliperArc` 使用水平圆角双箭头；`ChevronUp/Down` 加粗并与 Segoe Chevron 风格一致；`Move` 四向与 `ResultOutput` 箭头同步放大。
+
+所有 108 个字形已校验：cmap 与 `CodePoints` 一致、墨迹中心误差 ≤3 单位、零越界、LSB 与 `xMin` 一致；两份字体已重新打包进 `H.Controls.ShapeBox.dll` 与 `H.VisionDiagram.Vision.dll`。预览与对比页：`GeometryIcons-图标预览.html`、`VisionIcons-图标预览.html`、`VMVisionIcons-图标预览.html`、`图标风格一致性对比.html`。
