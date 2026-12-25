@@ -192,12 +192,12 @@
                                 <local:FontIconToggleButton Grid.Column="2"
                                                             Cattach.GuideTitle="显示/隐藏页面"
                                                             Cattach.UseGuide="False"
-                                                            CheckedGlyph="&#xE019;"
+                                                            CheckedGlyph="{x:Static local:ExpanderIcons.ChevronUp}"
                                                             FontSize="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=(Cattach.IconSize)}"
                                                             Foreground="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=(Cattach.CaptionForeground)}"
                                                             IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                                                             Style="{DynamicResource {x:Static local:FontIconToggleButtonKeys.Switch}}"
-                                                            UncheckedGlyph="&#xE018;" />
+                                                            UncheckedGlyph="{x:Static local:ExpanderIcons.ChevronDown}"/>
                                 <ContentPresenter Grid.Column="0"
                                                   Margin="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=(Cattach.CaptionMargin)}"
                                                   VerticalAlignment="Center"

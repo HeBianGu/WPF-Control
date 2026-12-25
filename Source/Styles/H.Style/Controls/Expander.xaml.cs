@@ -14,3 +14,9 @@ public class ExpanderKeys
 
     public static ComponentResourceKey ToggleRight => new ComponentResourceKey(typeof(ExpanderKeys), "S.Expander.Toggle.Right");
 }
+
+internal static class ExpanderIcons
+{
+    public const string ChevronDown = "\ue70d"; // 向下折线箭头。
+    public const string ChevronUp = "\ue70e"; // 向上折线箭头。
+}
