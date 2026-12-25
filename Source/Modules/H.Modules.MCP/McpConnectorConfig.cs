@@ -15,7 +15,7 @@ namespace H.Modules.MCP;
 /// </summary>
 public sealed class McpConnectorConfig
 {
-    public const string DefaultServerName = "visionmaster";
+    public const string DefaultServerName = "HeBianGu";
 
     private static readonly JsonSerializerOptions SerializerOptions = new JsonSerializerOptions
     {

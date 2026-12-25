@@ -10,9 +10,9 @@ namespace H.Modules.MCP.Base;
 /// 后续可在此类继续追加 VisionMaster 业务工具（如读取流程节点、触发检测等）。
 /// </summary>
 [McpServerToolType]
-public class ApplicationMcpTool : IMcpServerToolBase
+public class AppMcpToolService : McpServerToolServiceBase
 {
-    public ApplicationMcpTool(IUIDispatcher uiDispatcher, IMcpServerService mcpServerService) : base(uiDispatcher, mcpServerService)
+    public AppMcpToolService(IUIDispatcher uiDispatcher, IMcpServerService mcpServerService) : base(uiDispatcher, mcpServerService)
     {
 
     }

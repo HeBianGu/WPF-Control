@@ -15,6 +15,8 @@ namespace H.Modules.MCP;
 /// </summary>
 public interface IMCPServerOptions
 {
+    /// <summary>启用内嵌 MCP 服务的服务名称。</summary>
+    string ServerName { get; set; }
     /// <summary>是否启用内嵌 MCP 服务。</summary>
     bool Enabled { get; set; }
 

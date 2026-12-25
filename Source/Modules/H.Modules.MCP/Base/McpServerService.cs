@@ -61,7 +61,7 @@ public sealed class McpServerService : IMcpServerService
         try
         {
             // 在 StartAsync 阶段再从主容器解析工具，避免工具构造依赖 IMcpServerService 时形成循环依赖
-            IMcpServerTool[] tools = Ioc.GetAssignableFromServices<IMcpServerTool>().Distinct().ToArray();
+            IMcpServerToolService[] tools = Ioc.GetAssignableFromServices<IMcpServerToolService>().Distinct().ToArray();
 
             if (Options.TransportMode == TransportMode.stdio)
                 await StartStdioAsync(tools);
@@ -118,13 +118,13 @@ public sealed class McpServerService : IMcpServerService
         }
     }
 
-    private void RegisterSharedServices(IServiceCollection services, IMcpServerTool[] tools)
+    private void RegisterSharedServices(IServiceCollection services, IMcpServerToolService[] tools)
     {
         services.AddSingleton(_uiDispatcher);
         services.AddSingleton<IMcpServerService>(this);
         services.AddSingleton(_options);
         // 以主容器中已构造好的实例注册到 MCP 子容器，使外部工具可直接使用主程序的全部服务
-        foreach (IMcpServerTool tool in tools)
+        foreach (IMcpServerToolService tool in tools)
             services.AddSingleton(tool.GetType(), tool);
     }
 
@@ -134,9 +134,9 @@ public sealed class McpServerService : IMcpServerService
     /// 否则直接传数组会被重载解析为 WithTools&lt;TToolType&gt;(builder, TToolType target)，
     /// 导致把数组当成单个工具实例扫描，最终注册的工具数为 0。
     /// </summary>
-    private static IEnumerable<McpServerTool> CreateTools(IMcpServerTool[] tools)
+    private static IEnumerable<McpServerTool> CreateTools(IMcpServerToolService[] tools)
     {
-        foreach (IMcpServerTool tool in tools.Distinct())
+        foreach (IMcpServerToolService tool in tools.Distinct())
         {
             foreach (MethodInfo method in tool.GetType().GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic))
             {
@@ -146,7 +146,7 @@ public sealed class McpServerService : IMcpServerService
         }
     }
 
-    private async Task StartHttpAsync(IMcpServerTool[] tools)
+    private async Task StartHttpAsync(IMcpServerToolService[] tools)
     {
         var builder = WebApplication.CreateBuilder();
         builder.WebHost.UseUrls(Options.Http.Urls);
@@ -165,7 +165,7 @@ public sealed class McpServerService : IMcpServerService
         _httpApp = app;
     }
 
-    private async Task StartStdioAsync(IMcpServerTool[] tools)
+    private async Task StartStdioAsync(IMcpServerToolService[] tools)
     {
         var builder = Host.CreateApplicationBuilder();
         builder.Logging.ClearProviders();

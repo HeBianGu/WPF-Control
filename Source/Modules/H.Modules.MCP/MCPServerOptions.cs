@@ -9,6 +9,7 @@
 using H.Controls.Form.Attributes;
 using H.Controls.Form.PropertyItem.TextPropertyItems;
 using H.Controls.Form.PropertyItems;
+using H.Extensions.Common;
 using H.Extensions.Setting;
 using H.Services.Setting;
 using Microsoft.Extensions.Options;
@@ -39,6 +40,25 @@ public sealed class MCPServerOptions : IocOptionInstance<MCPServerOptions>, IMCP
     private void OnNestedChanged(object sender, PropertyChangedEventArgs e)
     {
         RaisePropertyChanged(nameof(MCPJson));
+    }
+
+    private string _ServerName;
+    [ReadOnly(true)]
+    [Display(Name = "服务名称", Description = "启用内嵌 MCP 服务的服务名称")]
+    public string ServerName
+    {
+        get { return _ServerName; }
+        set
+        {
+            _ServerName = value;
+            RaisePropertyChanged();
+        }
+    }
+
+    public override void LoadDefault()
+    {
+        base.LoadDefault();
+        this.ServerName = ApplicationProvider.Product;
     }
 
     private bool _Enabled = true;
@@ -129,7 +149,7 @@ public sealed class MCPServerOptions : IocOptionInstance<MCPServerOptions>, IMCP
     {
         get
         {
-            return McpConnectorConfig.CreateJson(this);
+            return McpConnectorConfig.CreateJson(this, this.ServerName ?? ApplicationProvider.Product);
         }
     }
 
