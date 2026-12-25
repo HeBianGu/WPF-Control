@@ -82,10 +82,18 @@ public abstract partial class ApplicationBase : Application, IConfigureableAppli
         Window window = this.CreateMainWindow(e);
         window.Loaded += (s, e) =>
         {
-            var loads = Ioc.GetAssignableFromServices<IMainWindowLoadedLoadable>().Distinct();
+            var loads = Ioc.GetAssignableFromServices<IMainWindowLoadedService>().Distinct();
             foreach (var item in loads)
-                item.Load(out string message);
-
+            {
+                try
+                {
+                    item.Loaded(s, e);
+                }
+                catch (Exception ex)
+                {
+                    this.ILogger?.Error(ex);
+                }
+            }
         };
         this.OnSplashScreen(e);
         this.OnLogin();

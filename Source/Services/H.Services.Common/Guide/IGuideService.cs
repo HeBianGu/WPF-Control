@@ -8,7 +8,7 @@
 
 namespace H.Services.Common.Guide;
 
-public interface IGuideService : IMainWindowLoadedLoadable
+public interface IGuideService : IMainWindowLoadedService
 {
     Task Show(Predicate<UIElement> predicate = null, UIElement owner = null);
 }

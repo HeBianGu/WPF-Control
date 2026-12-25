@@ -6,12 +6,9 @@
 // bilibili: https://space.bilibili.com/370266611 
 // Licensed under the MIT License (the "License")
 
-namespace H.Common.Interfaces;
+namespace H.Modules.MCP.Base;
 
-/// <summary>
-///  主窗口加载完成后会加载的接口
-/// </summary>
-public interface IMainWindowLoadedLoadable : ILoadable
+public interface IMCPViewPresenter
 {
 
 }

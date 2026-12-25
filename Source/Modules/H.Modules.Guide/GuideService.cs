@@ -92,4 +92,22 @@ public class GuideService : IGuideService
         });
     }
 
+    public void Loaded(object sender, RoutedEventArgs e)
+    {
+        if (!this._options.Value.UseOnLoad)
+            return;
+        Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(async () =>
+        {
+            var version = Assembly.GetEntryAssembly().GetName().Version;
+            await Ioc<IGuideService>.Instance.Show(x =>
+            {
+                if (Version.TryParse(this._options.Value.Version, out Version savedVersion) == false)
+                    return true;
+                var cversion = Cattach.GetGuideAssemblyVersion(x);
+                return cversion > savedVersion;
+            });
+            this._options.Value.Version = version.ToString();
+            this._options.Value.Save(out string message);
+        }));
+    }
 }
